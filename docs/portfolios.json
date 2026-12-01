@@ -1,0 +1,467 @@
+[
+  {
+    "id": "moha",
+    "code": "KDN",
+    "short": [
+      "Dalam negeri",
+      "Home affairs"
+    ],
+    "name": [
+      "Kementerian Dalam Negeri",
+      "Ministry of Home Affairs"
+    ],
+    "group": 0,
+    "keywords": "imigresen immigration jpn jim",
+    "url": "https://www.moha.gov.my/",
+    "tasks": [
+      [
+        "Gantian MyKad",
+        "Replace a MyKad",
+        "https://gantianmykad.jpn.gov.my/"
+      ],
+      [
+        "Maklumat pasport Malaysia",
+        "Malaysian passport information",
+        "https://www.imi.gov.my/index.php/perkhidmatan-utama/pasport/pasport-malaysia-antarabangsa/"
+      ]
+    ]
+  },
+  {
+    "id": "jpm",
+    "code": "JPM",
+    "short": [
+      "Jabatan Perdana Menteri",
+      "Prime Minister’s Department"
+    ],
+    "name": [
+      "Jabatan Perdana Menteri",
+      "Prime Minister's Department"
+    ],
+    "group": 0,
+    "keywords": "pentadbiran cabinet kabinet",
+    "url": "https://www.jpm.gov.my/",
+    "reference": "https://www.jpm.gov.my/ms/info-korporat/mengenai-kami#agensi"
+  },
+  {
+    "id": "mod",
+    "code": "MINDEF",
+    "short": [
+      "Pertahanan",
+      "Defence"
+    ],
+    "name": [
+      "Kementerian Pertahanan",
+      "Ministry of Defence"
+    ],
+    "group": 0,
+    "keywords": "tentera military",
+    "url": "https://www.mod.gov.my/"
+  },
+  {
+    "id": "kln",
+    "code": "KLN",
+    "short": [
+      "Luar negeri",
+      "Foreign affairs"
+    ],
+    "name": [
+      "Kementerian Luar Negeri",
+      "Ministry of Foreign Affairs"
+    ],
+    "group": 0,
+    "keywords": "kedutaan embassy consular konsular",
+    "url": "https://www.kln.gov.my/"
+  },
+  {
+    "id": "perpaduan",
+    "code": "KPN",
+    "short": [
+      "Perpaduan negara",
+      "National unity"
+    ],
+    "name": [
+      "Kementerian Perpaduan Negara",
+      "Ministry of National Unity"
+    ],
+    "group": 0,
+    "keywords": "integrasi integration",
+    "url": "https://www.perpaduan.gov.my/"
+  },
+  {
+    "id": "moh",
+    "code": "KKM",
+    "short": [
+      "Kesihatan",
+      "Health"
+    ],
+    "name": [
+      "Kementerian Kesihatan",
+      "Ministry of Health"
+    ],
+    "group": 1,
+    "keywords": "klinik hospital clinic",
+    "url": "https://www.moh.gov.my/"
+  },
+  {
+    "id": "moe",
+    "code": "KPM",
+    "short": [
+      "Pendidikan",
+      "Education"
+    ],
+    "name": [
+      "Kementerian Pendidikan",
+      "Ministry of Education"
+    ],
+    "group": 1,
+    "keywords": "sekolah school",
+    "url": "https://www.moe.gov.my/"
+  },
+  {
+    "id": "mohe",
+    "code": "KPT",
+    "short": [
+      "Pendidikan tinggi",
+      "Higher education"
+    ],
+    "name": [
+      "Kementerian Pendidikan Tinggi",
+      "Ministry of Higher Education"
+    ],
+    "group": 1,
+    "keywords": "universiti university ipta",
+    "url": "https://www.mohe.gov.my/",
+    "reference": "https://www.mohe.gov.my/korporat/agensi",
+    "tasks": [
+      [
+        "Permohonan UPUOnline",
+        "University applications via UPUOnline",
+        "https://upu.mohe.gov.my/"
+      ]
+    ]
+  },
+  {
+    "id": "kpwkm",
+    "code": "KPWKM",
+    "short": [
+      "Wanita, keluarga & masyarakat",
+      "Women, family & community"
+    ],
+    "name": [
+      "Kementerian Pembangunan Wanita, Keluarga dan Masyarakat",
+      "Ministry of Women, Family and Community Development"
+    ],
+    "group": 1,
+    "keywords": "kebajikan welfare",
+    "url": "https://www.kpwkm.gov.my/",
+    "reference": "https://kpwkm.gov.my/portal-main/article?id=agensi"
+  },
+  {
+    "id": "kbs",
+    "code": "KBS",
+    "short": [
+      "Belia & sukan",
+      "Youth & sports"
+    ],
+    "name": [
+      "Kementerian Belia dan Sukan",
+      "Ministry of Youth and Sports"
+    ],
+    "group": 1,
+    "keywords": "atlet athlete",
+    "url": "https://www.kbs.gov.my/"
+  },
+  {
+    "id": "treasury",
+    "code": "MOF",
+    "short": [
+      "Kewangan",
+      "Finance"
+    ],
+    "name": [
+      "Kementerian Kewangan",
+      "Ministry of Finance"
+    ],
+    "group": 2,
+    "keywords": "lhdn hasil taxation",
+    "url": "https://www.mof.gov.my/",
+    "reference": "https://www.mof.gov.my/portal/en/profile/departments-agencies",
+    "tasks": [
+      [
+        "Cukai pendapatan di MyTax",
+        "Income tax through MyTax",
+        "https://mytax.hasil.gov.my/"
+      ]
+    ]
+  },
+  {
+    "id": "ekonomi",
+    "code": "KE",
+    "short": [
+      "Ekonomi",
+      "Economy"
+    ],
+    "name": [
+      "Kementerian Ekonomi",
+      "Ministry of Economy"
+    ],
+    "group": 2,
+    "keywords": "economic planning perancangan",
+    "url": "https://www.ekonomi.gov.my/",
+    "reference": "https://ekonomi.gov.my/ms/profil-jabatan/organisasi/agensi-di-bawah-kementerian-ekonomi"
+  },
+  {
+    "id": "mohr",
+    "code": "KESUMA",
+    "short": [
+      "Sumber manusia",
+      "Human resources"
+    ],
+    "name": [
+      "Kementerian Sumber Manusia",
+      "Ministry of Human Resources"
+    ],
+    "group": 2,
+    "keywords": "pekerjaan labour employment kerja",
+    "url": "https://www.mohr.gov.my/"
+  },
+  {
+    "id": "miti",
+    "code": "MITI",
+    "short": [
+      "Pelaburan, perdagangan & industri",
+      "Investment, trade & industry"
+    ],
+    "name": [
+      "Kementerian Pelaburan, Perdagangan dan Industri",
+      "Ministry of Investment, Trade and Industry"
+    ],
+    "group": 2,
+    "keywords": "export eksport",
+    "url": "https://www.miti.gov.my/"
+  },
+  {
+    "id": "kpdn",
+    "code": "KPDN",
+    "short": [
+      "Perdagangan dalam negeri & kos sara hidup",
+      "Domestic trade & cost of living"
+    ],
+    "name": [
+      "Kementerian Perdagangan Dalam Negeri dan Kos Sara Hidup",
+      "Ministry of Domestic Trade and Cost of Living"
+    ],
+    "group": 2,
+    "keywords": "harga prices pengguna consumer",
+    "url": "https://www.kpdn.gov.my/"
+  },
+  {
+    "id": "kuskop",
+    "code": "KUSKOP",
+    "short": [
+      "Usahawan & koperasi",
+      "Entrepreneurs & cooperatives"
+    ],
+    "name": [
+      "Kementerian Pembangunan Usahawan dan Koperasi",
+      "Ministry of Entrepreneur Development and Cooperatives"
+    ],
+    "group": 2,
+    "keywords": "perniagaan business",
+    "url": "https://www.kuskop.gov.my/"
+  },
+  {
+    "id": "mot",
+    "code": "MOT",
+    "short": [
+      "Pengangkutan",
+      "Transport"
+    ],
+    "name": [
+      "Kementerian Pengangkutan",
+      "Ministry of Transport"
+    ],
+    "group": 3,
+    "keywords": "jpj public transport bas tren",
+    "url": "https://www.mot.gov.my/",
+    "reference": "https://www.mot.gov.my/en/land/agencies",
+    "tasks": [
+      [
+        "Lesen memandu dan cukai jalan di MyJPJ",
+        "Driving licence and road tax in MyJPJ",
+        "https://myjpj.jpj.gov.my/faq"
+      ]
+    ]
+  },
+  {
+    "id": "kkr",
+    "code": "KKR",
+    "short": [
+      "Kerja raya",
+      "Works"
+    ],
+    "name": [
+      "Kementerian Kerja Raya",
+      "Ministry of Works"
+    ],
+    "group": 3,
+    "keywords": "jalan roads infrastructure",
+    "url": "https://www.kkr.gov.my/"
+  },
+  {
+    "id": "kpkt",
+    "code": "KPKT",
+    "short": [
+      "Perumahan & kerajaan tempatan",
+      "Housing & local government"
+    ],
+    "name": [
+      "Kementerian Perumahan dan Kerajaan Tempatan",
+      "Ministry of Housing and Local Government"
+    ],
+    "group": 3,
+    "keywords": "rumah majlis council",
+    "url": "https://www.kpkt.gov.my/"
+  },
+  {
+    "id": "rurallink",
+    "code": "KKDW",
+    "short": [
+      "Desa & wilayah",
+      "Rural & regional development"
+    ],
+    "name": [
+      "Kementerian Kemajuan Desa dan Wilayah",
+      "Ministry of Rural and Regional Development"
+    ],
+    "group": 3,
+    "keywords": "kampung village",
+    "url": "https://www.rurallink.gov.my/",
+    "reference": "https://www.rurallink.gov.my/jabatan-dan-agensi/"
+  },
+  {
+    "id": "petra",
+    "code": "PETRA",
+    "short": [
+      "Tenaga & air",
+      "Energy & water"
+    ],
+    "name": [
+      "Kementerian Peralihan Tenaga dan Transformasi Air",
+      "Ministry of Energy Transition and Water Transformation"
+    ],
+    "group": 4,
+    "keywords": "elektrik electricity bekalan",
+    "url": "https://www.petra.gov.my/"
+  },
+  {
+    "id": "nres",
+    "code": "NRES",
+    "short": [
+      "Sumber asli & alam sekitar",
+      "Natural resources & environment"
+    ],
+    "name": [
+      "Kementerian Sumber Asli dan Kelestarian Alam",
+      "Ministry of Natural Resources and Environmental Sustainability"
+    ],
+    "group": 4,
+    "keywords": "hutan iklim forest climate",
+    "url": "https://www.nres.gov.my/"
+  },
+  {
+    "id": "kpkm",
+    "code": "KPKM",
+    "short": [
+      "Pertanian & makanan",
+      "Agriculture & food"
+    ],
+    "name": [
+      "Kementerian Pertanian dan Keterjaminan Makanan",
+      "Ministry of Agriculture and Food Security"
+    ],
+    "group": 4,
+    "keywords": "tani padi farming",
+    "url": "https://www.kpkm.gov.my/",
+    "reference": "https://www.kpkm.gov.my/bm/hubungi-kami/pautan-jabatan-dan-agensi"
+  },
+  {
+    "id": "kpk",
+    "code": "KPK",
+    "short": [
+      "Perladangan & komoditi",
+      "Plantation & commodities"
+    ],
+    "name": [
+      "Kementerian Perladangan dan Komoditi",
+      "Ministry of Plantation and Commodities"
+    ],
+    "group": 4,
+    "keywords": "sawit getah palm rubber",
+    "url": "https://www.kpk.gov.my/",
+    "reference": "https://www.kpk.gov.my/kpk/hubungi-kami/agensi-dan-majlis"
+  },
+  {
+    "id": "digital",
+    "code": "KD",
+    "short": [
+      "Digital",
+      "Digital"
+    ],
+    "name": [
+      "Kementerian Digital",
+      "Ministry of Digital"
+    ],
+    "group": 5,
+    "keywords": "pendigitalan digitalisation",
+    "url": "https://www.digital.gov.my/",
+    "reference": "https://www.digital.gov.my/en-GB/profil-kementerian"
+  },
+  {
+    "id": "mosti",
+    "code": "MOSTI",
+    "short": [
+      "Sains, teknologi & inovasi",
+      "Science, technology & innovation"
+    ],
+    "name": [
+      "Kementerian Sains, Teknologi dan Inovasi",
+      "Ministry of Science, Technology and Innovation"
+    ],
+    "group": 5,
+    "keywords": "penyelidikan research",
+    "url": "https://www.mosti.gov.my/",
+    "reference": "https://www.mosti.gov.my/struktur-organisasi/"
+  },
+  {
+    "id": "komunikasi",
+    "code": "KK",
+    "short": [
+      "Komunikasi",
+      "Communications"
+    ],
+    "name": [
+      "Kementerian Komunikasi",
+      "Ministry of Communications"
+    ],
+    "group": 5,
+    "keywords": "media penyiaran broadcasting",
+    "url": "https://www.komunikasi.gov.my/"
+  },
+  {
+    "id": "motac",
+    "code": "MOTAC",
+    "short": [
+      "Pelancongan, seni & budaya",
+      "Tourism, arts & culture"
+    ],
+    "name": [
+      "Kementerian Pelancongan, Seni dan Budaya",
+      "Ministry of Tourism, Arts and Culture"
+    ],
+    "group": 5,
+    "keywords": "muzium museum travel",
+    "url": "https://www.motac.gov.my/",
+    "reference": "https://www.motac.gov.my/jabatan-agensi/"
+  }
+]
