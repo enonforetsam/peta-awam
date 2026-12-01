@@ -1,6 +1,6 @@
 # Peta Awam
 
-A bilingual topic map of Malaysia’s 27 federal ministries and the Prime Minister’s Department. Search in Bahasa Melayu or English, browse six topic routes, or switch to the alphabetical directory. Each portfolio links to an official portal. Selected records also link to organisation references and everyday tasks.
+A bilingual topic map of Malaysia’s 27 federal ministries and the Prime Minister’s Department. Search in Bahasa Melayu or English, browse six topic routes, explore the [Prime Minister-centred spiderweb](https://enonforetsam.github.io/peta-awam/?view=web), or switch to the alphabetical directory. On small screens, select a topic to see its portfolios around the Prime Minister. The centre represents the office. JPM has its own portfolio node. Each portfolio links to an official portal. Selected records also link to organisation references and everyday tasks.
 
 **[Open Peta Awam](https://enonforetsam.github.io/peta-awam/)**
 
