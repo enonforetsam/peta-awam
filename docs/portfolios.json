@@ -85,7 +85,8 @@
     ],
     "group": 0,
     "keywords": "integrasi integration",
-    "url": "https://www.perpaduan.gov.my/"
+    "url": "https://www.perpaduan.gov.my/",
+    "artworkSource": "https://www.perpaduan.gov.my/images/photos/logo-bm-4.png"
   },
   {
     "id": "moh",
@@ -115,7 +116,8 @@
     ],
     "group": 1,
     "keywords": "sekolah school",
-    "url": "https://www.moe.gov.my/"
+    "url": "https://www.moe.gov.my/",
+    "artworkSource": "https://www.moe.gov.my/assets/images/logo-kpm-mobile-bm.png"
   },
   {
     "id": "mohe",
@@ -154,7 +156,8 @@
     "group": 1,
     "keywords": "kebajikan welfare",
     "url": "https://www.kpwkm.gov.my/",
-    "reference": "https://kpwkm.gov.my/portal-main/article?id=agensi"
+    "reference": "https://kpwkm.gov.my/portal-main/article?id=agensi",
+    "artworkSource": "https://www.kpwkm.gov.my/assets/img/kpwkm/Logo-KPWKM-Malay.png"
   },
   {
     "id": "kbs",
@@ -169,7 +172,8 @@
     ],
     "group": 1,
     "keywords": "atlet athlete",
-    "url": "https://www.kbs.gov.my/"
+    "url": "https://www.kbs.gov.my/",
+    "artworkSource": "https://www.kbs.gov.my/images/logo/header-logo-front.png"
   },
   {
     "id": "treasury",
@@ -223,7 +227,8 @@
     ],
     "group": 2,
     "keywords": "pekerjaan labour employment kerja",
-    "url": "https://www.mohr.gov.my/"
+    "url": "https://www.mohr.gov.my/",
+    "artworkSource": "https://www.mohr.gov.my/images/bm-logo-portal-kementerian-sumber-manusia1.png"
   },
   {
     "id": "miti",
@@ -238,7 +243,8 @@
     ],
     "group": 2,
     "keywords": "export eksport",
-    "url": "https://www.miti.gov.my/"
+    "url": "https://www.miti.gov.my/",
+    "artworkSource": "https://www.miti.gov.my/miti/resources/titleheader_new-en.png"
   },
   {
     "id": "kpdn",
@@ -253,7 +259,8 @@
     ],
     "group": 2,
     "keywords": "harga prices pengguna consumer",
-    "url": "https://www.kpdn.gov.my/"
+    "url": "https://www.kpdn.gov.my/",
+    "artworkSource": "https://www.kpdn.gov.my/images/2026/logo/Latest-LOGO-KPDN-2026.png"
   },
   {
     "id": "kuskop",
@@ -268,7 +275,8 @@
     ],
     "group": 2,
     "keywords": "perniagaan business",
-    "url": "https://www.kuskop.gov.my/"
+    "url": "https://www.kuskop.gov.my/",
+    "artworkSource": "https://www.kuskop.gov.my/admin/files/med/image/portal/headermainnew4.png"
   },
   {
     "id": "mot",
@@ -306,7 +314,8 @@
     ],
     "group": 3,
     "keywords": "jalan roads infrastructure",
-    "url": "https://www.kkr.gov.my/"
+    "url": "https://www.kkr.gov.my/",
+    "artworkSource": "https://www.kkr.gov.my/sites/default/files/logo-portal-kkr.png"
   },
   {
     "id": "kpkt",
@@ -321,7 +330,8 @@
     ],
     "group": 3,
     "keywords": "rumah majlis council",
-    "url": "https://www.kpkt.gov.my/"
+    "url": "https://www.kpkt.gov.my/",
+    "artworkSource": "https://www.kpkt.gov.my/kpkt/resources/KPKT%202024%20File/Header/JATA_KPKT_BM_BLACK.png"
   },
   {
     "id": "rurallink",
@@ -337,7 +347,8 @@
     "group": 3,
     "keywords": "kampung village",
     "url": "https://www.rurallink.gov.my/",
-    "reference": "https://www.rurallink.gov.my/jabatan-dan-agensi/"
+    "reference": "https://www.rurallink.gov.my/jabatan-dan-agensi/",
+    "artworkSource": "https://www.rurallink.gov.my/wp-content/uploads/2020/10/Header-KKDW-2025.png"
   },
   {
     "id": "petra",
@@ -352,7 +363,8 @@
     ],
     "group": 4,
     "keywords": "elektrik electricity bekalan",
-    "url": "https://www.petra.gov.my/"
+    "url": "https://www.petra.gov.my/",
+    "artworkSource": "https://www.petra.gov.my/assets/img/official-logo.png"
   },
   {
     "id": "nres",
@@ -367,7 +379,8 @@
     ],
     "group": 4,
     "keywords": "hutan iklim forest climate",
-    "url": "https://www.nres.gov.my/"
+    "url": "https://www.nres.gov.my/",
+    "artworkSource": "https://www.nres.gov.my/_catalogs/masterpage/Gp-pro/assets/img/nresMS.png"
   },
   {
     "id": "kpkm",
@@ -431,7 +444,8 @@
     "group": 5,
     "keywords": "penyelidikan research",
     "url": "https://www.mosti.gov.my/",
-    "reference": "https://www.mosti.gov.my/struktur-organisasi/"
+    "reference": "https://www.mosti.gov.my/struktur-organisasi/",
+    "artworkSource": "https://www.mosti.gov.my/wp-content/uploads/2021/05/MOSTI-LOGO-BM-transparent.png"
   },
   {
     "id": "komunikasi",
@@ -446,7 +460,8 @@
     ],
     "group": 5,
     "keywords": "media penyiaran broadcasting",
-    "url": "https://www.komunikasi.gov.my/"
+    "url": "https://www.komunikasi.gov.my/",
+    "artworkSource": "https://prisma.komunikasi.gov.my/JATA_KEMENTERIAN_KOMUNIKASI.png"
   },
   {
     "id": "motac",
@@ -462,6 +477,7 @@
     "group": 5,
     "keywords": "muzium museum travel",
     "url": "https://www.motac.gov.my/",
-    "reference": "https://www.motac.gov.my/jabatan-agensi/"
+    "reference": "https://www.motac.gov.my/jabatan-agensi/",
+    "artworkSource": "https://www.motac.gov.my/wp-content/uploads/2025/10/logo_jata_2022_bm-1.png"
   }
 ]

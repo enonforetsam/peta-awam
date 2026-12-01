@@ -48,7 +48,7 @@ dialog{color:var(--ink);background:var(--paper);width:min(500px,92vw);max-height
   border:1.5px solid var(--node);background:#163f39;color:var(--node);
   font:750 13px ui-monospace,monospace;
 }
-.web-leaf span {display:none}
+.web-leaf > .station-name {display:none}
 .board .web-leaf:hover, .board .web-topic:hover,
 .board .web-leaf:focus-visible, .board .web-topic:focus-visible {background:var(--node);color:var(--ink)}
 .web-key h3 {font-size:20px}
@@ -78,4 +78,43 @@ dialog{color:var(--ink);background:var(--paper);width:min(500px,92vw);max-height
   .filter {flex:1 1 100%;display:flex;justify-content:space-between}
   .filter select {max-width:72%}
   .filter>span {position:static;clip-path:none}
+}
+
+
+/* The badge keeps the institution readable against every route colour. */
+.portfolio-label {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:4px 7px;
+  border-radius:5px;
+  background:#fff;
+  color:#000;
+}
+.portfolio-label img {width:30px;height:25px;object-fit:contain}
+.portfolio-label img[hidden] {display:none}
+.portfolio-label b, .stop .portfolio-label b {color:#000;font:750 13px/1.1 ui-monospace,monospace}
+.entry .portfolio-label {flex:0 0 auto}
+.web-leaf, .board .web-leaf:hover, .board .web-leaf:focus-visible {
+  height:58px;
+  padding:3px;
+  border-radius:10px;
+  background:white;
+  color:black;
+}
+.web-leaf .portfolio-label {display:grid;gap:2px;padding:0}
+.web-leaf .portfolio-label img {width:54px;height:30px}
+.board .web-leaf:hover, .board .web-leaf:focus-visible {box-shadow:0 0 0 2px var(--node)}
+#profileCode .portfolio-label {padding:9px 12px;gap:12px;border:1px solid var(--line)}
+#profileCode img {width:auto;max-width:160px;height:52px}
+@media (max-width:800px) {
+  .web-leaf {height:50px;width:56px}
+  .web-leaf .portfolio-label img {width:45px;height:24px}
+  .web-leaf .portfolio-label b {font-size:11px}
+  .board .web-leaf:hover, .board .web-leaf:focus-visible {height:50px}
+}
+@media (max-width:700px) {
+  .stop .portfolio-label {min-width:88px}
+  .stop .portfolio-label b {min-width:0}
 }
