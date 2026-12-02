@@ -1,3 +1,4 @@
+import {pmOffice, attachMiniature} from './buildings.js';
 // Positions use a 100 × 100 drawing surface. HTML controls keep native focus and tap behaviour.
 export const compactWeb = matchMedia('(max-width: 800px)');
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -33,10 +34,16 @@ export function renderWeb({list,results,groups,lang,station,activeGroup,selectGr
   const entries = showTopics ? groupIds : results;
   const layout = make('div','web-layout');
   const chart = make('div','web-chart');
-  const mesh = svgShape('svg',{viewBox:'0 0 100 100','aria-hidden':'true',focusable:'false'});
+  const mesh = svgShape('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none','aria-hidden':'true',focusable:'false'});
   chart.append(mesh);
-  const hub = make('div','web-hub');
+  const hub = make('button','web-hub');
+  hub.dataset.id = pmOffice.id;
+  hub.setAttribute('aria-haspopup','dialog');
+  hub.setAttribute('aria-label',c.pm+' · Perdana Putra');
+  hub.title = 'Perdana Putra';
+  hub.onclick = ()=>{location.hash=pmOffice.id;};
   hub.append(make('strong','', 'PM'),make('span','',c.pm));
+  attachMiniature(hub,pmOffice.building);
   chart.append(hub);
 
   const longRing = entries.length > 12;
@@ -54,7 +61,12 @@ export function renderWeb({list,results,groups,lang,station,activeGroup,selectGr
     node.style.left = point.x+'%';
     node.style.top = point.y+'%';
     node.style.setProperty('--node',group[2]);
-    if (!showTopics) node.title = entry.name[lang];
+    if (!showTopics) {
+      attachMiniature(node,entry.building);
+      node.title = entry.name[lang]+' · '+entry.building.name[lang];
+      node.setAttribute('aria-label',node.title);
+      if (entry.building.illustrative) node.classList.add('illustrative');
+    }
     chart.append(node);
   });
 
@@ -74,6 +86,9 @@ export function renderWeb({list,results,groups,lang,station,activeGroup,selectGr
     const back = make('button','web-back',c.all);
     back.onclick = ()=>selectGroup('');
     key.append(back);
+  }
+  if (!showTopics && results.some(item=>item.building.illustrative)) {
+    key.append(make('p','web-note',['* Bangunan ilustrasi','* Illustrative building'][lang]));
   }
   key.append(make('p','web-note',c.note));
   layout.append(chart,key);

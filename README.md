@@ -29,3 +29,11 @@ The display copies are 330-pixel Wikimedia thumbnails converted to lossless WebP
 ## Corrections
 
 [Open an issue](https://github.com/enonforetsam/peta-awam/issues) with the portfolio name, proposed change and official source URL. Include both language labels when suggesting a service. Check that search, language switching and the portfolio link work after editing.
+
+## Atlas Rakyat buildings
+
+The spiderweb uses Atlas Rakyat’s original CC0 1.0 miniatures and renders. Perdana Putra represents the PM’s office at the centre. The JPM node uses Kompleks Setia Perdana. Of the 28 portfolios, 21 have building-specific models and seven use labelled illustrations from the Atlas catalogue (4 October 2026). The diagram places nodes by topic. Building positions are schematic.
+
+The site hosts its own preview images and glTF binary files. Hovering a building on desktop previews its rotation. Opening its profile loads the interactive model for touch, mouse or keyboard rotation. The preview image remains available when 3D rendering fails. The map and list directories load models only when a profile opens.
+
+[Atlas Rakyat](https://atlas-rakyat.danial-alias1.workers.dev/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [Google model-viewer 4.4.0](https://github.com/google/model-viewer) · [Viewer licence](docs/vendor/model-viewer-LICENSE.txt)

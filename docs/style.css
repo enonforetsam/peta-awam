@@ -118,3 +118,51 @@ dialog{color:var(--ink);background:var(--paper);width:min(500px,92vw);max-height
   .stop .portfolio-label {min-width:88px}
   .stop .portfolio-label b {min-width:0}
 }
+
+/* Buildings sit on the route nodes, above the existing white identity plates. */
+.web-chart {width:min(100%,900px)}
+.web-leaf, .board .web-leaf:hover, .board .web-leaf:focus-visible {
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  width:84px; height:82px; padding:0; border:0; background:transparent; box-shadow:none;
+}
+.building-tile {position:relative;display:block;width:100%;flex:1;min-height:0}
+.building-poster {display:block;width:100%;height:100%;object-fit:contain}
+.building-tile model-viewer {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.building-tile model-viewer.ready {opacity:1}
+.building-tile:has(model-viewer.ready) .building-poster {visibility:hidden}
+.web-leaf .portfolio-label {
+  display:flex;flex:0 0 auto;gap:3px;padding:2px 4px;align-items:center;
+  border:1px solid var(--node);box-shadow:0 2px 4px #002e2870;
+}
+.web-leaf .portfolio-label img {width:23px;height:19px}
+.web-leaf.illustrative .portfolio-label b::after {content:'*'}
+.board .web-leaf:hover .portfolio-label {outline:2px solid var(--node)}
+.web-hub {padding:5px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.web-hub .building-tile {height:43%;width:88%;flex:0 1 auto;margin:0}
+.web-hub strong {font-size:clamp(19px,2vw,28px)}
+.web-hub span:not(.building-tile) {margin-top:1px;font-size:11px}
+#profileBuilding figure {margin:16px 0 0}
+.building-stage {
+  position:relative;height:clamp(155px,24vh,225px);overflow:hidden;border-radius:8px;
+  background:radial-gradient(ellipse at 50% 80%,#cedfcd 0%,#e9efe4 65%,#f0f3eb 100%);
+}
+.building-stage .building-poster {padding:8px}
+.building-stage.ready .building-poster {visibility:hidden}
+.building-stage model-viewer {width:100%;height:100%;position:absolute;inset:0;--progress-bar-color:var(--ink)}
+#profileBuilding figcaption {display:grid;gap:2px;margin-top:5px;font-size:13px}
+#profileBuilding figcaption span {font-size:12px;color:#52685e}
+@media (max-width:800px) {
+  .web-chart {width:min(100%,500px);aspect-ratio:0.9}
+  .web-chart > svg {overflow:visible}
+  .web-leaf,.board .web-leaf:hover,.board .web-leaf:focus-visible {width:63px;height:66px}
+  .web-leaf .portfolio-label img {width:20px;height:16px}
+  .web-leaf .portfolio-label b {font-size:10px}
+  .web-hub {width:76px}
+  .web-hub span:not(.building-tile) {font-size:9px}
+}
+@media (min-width:801px) {
+  .web-chart {container-type:inline-size}
+  .web-leaf, .board .web-leaf:hover, .board .web-leaf:focus-visible {
+    width:min(84px,9.5cqw);height:min(82px,9.4cqw)
+  }
+}

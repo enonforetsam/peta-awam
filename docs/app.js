@@ -1,3 +1,4 @@
+import {pmOffice, showBuilding} from './buildings.js';
 import {renderWeb, compactWeb} from './web.js';
 const $ = id => document.getElementById(id);
 const groups = [
@@ -120,14 +121,15 @@ function link(label,url) {
   return anchor;
 }
 function showProfile() {
-  const item = items.find(row=>row.id === location.hash.slice(1));
+  const id = location.hash.slice(1);
+  const item = id === pmOffice.id ? pmOffice : items.find(row=>row.id === id);
   if (!item) {
     if(dialog.open) dialog.close();
     return;
   }
   const c=copy[lang];
-  $('profileGroup').textContent=groups[item.group][lang];
-  $('profileCode').replaceChildren(portfolioLabel(item,true));
+  $('profileGroup').textContent=item === pmOffice ? ['Malaysia / Persekutuan','Malaysia / Federal government'][lang] : groups[item.group][lang];
+  $('profileCode').replaceChildren(item === pmOffice ? element('b','PM','portfolio-label') : portfolioLabel(item,true));
   $('profileTitle').textContent=item.name[lang];
   $('otherName').textContent=item.name[1-lang];
   const links=$('links');
@@ -139,6 +141,7 @@ function showProfile() {
     for(const task of item.tasks) links.append(link(task[lang],task[2]));
   }
   if (!dialog.open) dialog.showModal();
+  showBuilding($('profileBuilding'),item.building,lang);
 }
 for(const [index,id] of ['ms','en'].entries()) $(id).onclick=()=>{lang=index;syncURL();translate();};
 for(const id of ['map','web','list']) $(id).onclick=()=>{view=id;syncURL();render();};
@@ -157,6 +160,7 @@ function closeProfile() {
   dialog.close();
   document.querySelector('[data-id="'+CSS.escape(id)+'"]')?.focus();
 }
+dialog.addEventListener('close',()=>{if (!dialog.open) $('profileBuilding').replaceChildren();});
 $('close').onclick=closeProfile;
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeProfile();});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProfile();}});

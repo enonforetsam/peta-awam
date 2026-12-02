@@ -24,7 +24,15 @@
         "Malaysian passport information",
         "https://www.imi.gov.my/index.php/perkhidmatan-utama/pasport/pasport-malaysia-antarabangsa/"
       ]
-    ]
+    ],
+    "building": {
+      "asset": "kdn-putrajaya",
+      "name": [
+        "Setia Perkasa 1 · KDN",
+        "Setia Perkasa 1 · Home Affairs"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "jpm",
@@ -40,7 +48,15 @@
     "group": 0,
     "keywords": "pentadbiran cabinet kabinet",
     "url": "https://www.jpm.gov.my/",
-    "reference": "https://www.jpm.gov.my/ms/info-korporat/mengenai-kami#agensi"
+    "reference": "https://www.jpm.gov.my/ms/info-korporat/mengenai-kami#agensi",
+    "building": {
+      "asset": "setia-perdana",
+      "name": [
+        "Kompleks Setia Perdana",
+        "Setia Perdana Complex"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "mod",
@@ -55,7 +71,15 @@
     ],
     "group": 0,
     "keywords": "tentera military",
-    "url": "https://www.mod.gov.my/"
+    "url": "https://www.mod.gov.my/",
+    "building": {
+      "asset": "tower",
+      "name": [
+        "Bangunan ilustrasi",
+        "Illustrative building"
+      ],
+      "illustrative": true
+    }
   },
   {
     "id": "kln",
@@ -70,7 +94,15 @@
     ],
     "group": 0,
     "keywords": "kedutaan embassy consular konsular",
-    "url": "https://www.kln.gov.my/"
+    "url": "https://www.kln.gov.my/",
+    "building": {
+      "asset": "wisma-putra",
+      "name": [
+        "Wisma Putra",
+        "Wisma Putra"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "perpaduan",
@@ -86,7 +118,15 @@
     "group": 0,
     "keywords": "integrasi integration",
     "url": "https://www.perpaduan.gov.my/",
-    "artworkSource": "https://www.perpaduan.gov.my/images/photos/logo-bm-4.png"
+    "artworkSource": "https://www.perpaduan.gov.my/images/photos/logo-bm-4.png",
+    "building": {
+      "asset": "kpn-f9",
+      "name": [
+        "KPN · Blok F9",
+        "KPN · Block F9"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "moh",
@@ -101,7 +141,15 @@
     ],
     "group": 1,
     "keywords": "klinik hospital clinic",
-    "url": "https://www.moh.gov.my/"
+    "url": "https://www.moh.gov.my/",
+    "building": {
+      "asset": "kkm-putrajaya",
+      "name": [
+        "KKM · Blok E7",
+        "KKM · Block E7"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "moe",
@@ -117,7 +165,15 @@
     "group": 1,
     "keywords": "sekolah school",
     "url": "https://www.moe.gov.my/",
-    "artworkSource": "https://www.moe.gov.my/assets/images/logo-kpm-mobile-bm.png"
+    "artworkSource": "https://www.moe.gov.my/assets/images/logo-kpm-mobile-bm.png",
+    "building": {
+      "asset": "kpm-putrajaya",
+      "name": [
+        "KPM · Blok E8",
+        "KPM · Block E8"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "mohe",
@@ -140,7 +196,15 @@
         "University applications via UPUOnline",
         "https://upu.mohe.gov.my/"
       ]
-    ]
+    ],
+    "building": {
+      "asset": "kpt-putrajaya",
+      "name": [
+        "KPT · Menara 2",
+        "KPT · Tower 2"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "kpwkm",
@@ -157,7 +221,15 @@
     "keywords": "kebajikan welfare",
     "url": "https://www.kpwkm.gov.my/",
     "reference": "https://kpwkm.gov.my/portal-main/article?id=agensi",
-    "artworkSource": "https://www.kpwkm.gov.my/assets/img/kpwkm/Logo-KPWKM-Malay.png"
+    "artworkSource": "https://www.kpwkm.gov.my/assets/img/kpwkm/Logo-KPWKM-Malay.png",
+    "building": {
+      "asset": "menara-kpwkm",
+      "name": [
+        "Menara KPWKM · 4G11",
+        "Menara KPWKM · 4G11"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "kbs",
@@ -173,7 +245,15 @@
     "group": 1,
     "keywords": "atlet athlete",
     "url": "https://www.kbs.gov.my/",
-    "artworkSource": "https://www.kbs.gov.my/images/logo/header-logo-front.png"
+    "artworkSource": "https://www.kbs.gov.my/images/logo/header-logo-front.png",
+    "building": {
+      "asset": "kbs-putrajaya",
+      "name": [
+        "Menara KBS",
+        "Menara KBS"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "treasury",
@@ -196,7 +276,15 @@
         "Income tax through MyTax",
         "https://mytax.hasil.gov.my/"
       ]
-    ]
+    ],
+    "building": {
+      "asset": "mof-putrajaya",
+      "name": [
+        "Kompleks Kementerian Kewangan",
+        "Ministry of Finance Complex"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "ekonomi",
@@ -212,7 +300,15 @@
     "group": 2,
     "keywords": "economic planning perancangan",
     "url": "https://www.ekonomi.gov.my/",
-    "reference": "https://ekonomi.gov.my/ms/profil-jabatan/organisasi/agensi-di-bawah-kementerian-ekonomi"
+    "reference": "https://ekonomi.gov.my/ms/profil-jabatan/organisasi/agensi-di-bawah-kementerian-ekonomi",
+    "building": {
+      "asset": "tower",
+      "name": [
+        "Bangunan ilustrasi",
+        "Illustrative building"
+      ],
+      "illustrative": true
+    }
   },
   {
     "id": "mohr",
@@ -228,7 +324,15 @@
     "group": 2,
     "keywords": "pekerjaan labour employment kerja",
     "url": "https://www.mohr.gov.my/",
-    "artworkSource": "https://www.mohr.gov.my/images/bm-logo-portal-kementerian-sumber-manusia1.png"
+    "artworkSource": "https://www.mohr.gov.my/images/bm-logo-portal-kementerian-sumber-manusia1.png",
+    "building": {
+      "asset": "menara-perkeso-putrajaya",
+      "name": [
+        "Menara PERKESO · Putrajaya",
+        "Menara PERKESO · Putrajaya"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "miti",
@@ -244,7 +348,15 @@
     "group": 2,
     "keywords": "export eksport",
     "url": "https://www.miti.gov.my/",
-    "artworkSource": "https://www.miti.gov.my/miti/resources/titleheader_new-en.png"
+    "artworkSource": "https://www.miti.gov.my/miti/resources/titleheader_new-en.png",
+    "building": {
+      "asset": "menara-miti",
+      "name": [
+        "Menara MITI",
+        "Menara MITI"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "kpdn",
@@ -260,7 +372,15 @@
     "group": 2,
     "keywords": "harga prices pengguna consumer",
     "url": "https://www.kpdn.gov.my/",
-    "artworkSource": "https://www.kpdn.gov.my/images/2026/logo/Latest-LOGO-KPDN-2026.png"
+    "artworkSource": "https://www.kpdn.gov.my/images/2026/logo/Latest-LOGO-KPDN-2026.png",
+    "building": {
+      "asset": "ministry",
+      "name": [
+        "Bangunan ilustrasi",
+        "Illustrative building"
+      ],
+      "illustrative": true
+    }
   },
   {
     "id": "kuskop",
@@ -276,7 +396,15 @@
     "group": 2,
     "keywords": "perniagaan business",
     "url": "https://www.kuskop.gov.my/",
-    "artworkSource": "https://www.kuskop.gov.my/admin/files/med/image/portal/headermainnew4.png"
+    "artworkSource": "https://www.kuskop.gov.my/admin/files/med/image/portal/headermainnew4.png",
+    "building": {
+      "asset": "ministry",
+      "name": [
+        "Bangunan ilustrasi",
+        "Illustrative building"
+      ],
+      "illustrative": true
+    }
   },
   {
     "id": "mot",
@@ -299,7 +427,15 @@
         "Driving licence and road tax in MyJPJ",
         "https://myjpj.jpj.gov.my/faq"
       ]
-    ]
+    ],
+    "building": {
+      "asset": "mot-putrajaya",
+      "name": [
+        "Kompleks Kementerian Pengangkutan",
+        "Ministry of Transport Complex"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "kkr",
@@ -315,7 +451,15 @@
     "group": 3,
     "keywords": "jalan roads infrastructure",
     "url": "https://www.kkr.gov.my/",
-    "artworkSource": "https://www.kkr.gov.my/sites/default/files/logo-portal-kkr.png"
+    "artworkSource": "https://www.kkr.gov.my/sites/default/files/logo-portal-kkr.png",
+    "building": {
+      "asset": "menara-kkr",
+      "name": [
+        "Kompleks Kerja Raya (Blok A/B)",
+        "Kompleks Kerja Raya (Blocks A/B)"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "kpkt",
@@ -331,7 +475,15 @@
     "group": 3,
     "keywords": "rumah majlis council",
     "url": "https://www.kpkt.gov.my/",
-    "artworkSource": "https://www.kpkt.gov.my/kpkt/resources/KPKT%202024%20File/Header/JATA_KPKT_BM_BLACK.png"
+    "artworkSource": "https://www.kpkt.gov.my/kpkt/resources/KPKT%202024%20File/Header/JATA_KPKT_BM_BLACK.png",
+    "building": {
+      "asset": "kpkt-putrajaya",
+      "name": [
+        "Menara KPKT · 4G10",
+        "Menara KPKT · 4G10"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "rurallink",
@@ -348,7 +500,15 @@
     "keywords": "kampung village",
     "url": "https://www.rurallink.gov.my/",
     "reference": "https://www.rurallink.gov.my/jabatan-dan-agensi/",
-    "artworkSource": "https://www.rurallink.gov.my/wp-content/uploads/2020/10/Header-KKDW-2025.png"
+    "artworkSource": "https://www.rurallink.gov.my/wp-content/uploads/2020/10/Header-KKDW-2025.png",
+    "building": {
+      "asset": "ministry",
+      "name": [
+        "Bangunan ilustrasi",
+        "Illustrative building"
+      ],
+      "illustrative": true
+    }
   },
   {
     "id": "petra",
@@ -364,7 +524,15 @@
     "group": 4,
     "keywords": "elektrik electricity bekalan",
     "url": "https://www.petra.gov.my/",
-    "artworkSource": "https://www.petra.gov.my/assets/img/official-logo.png"
+    "artworkSource": "https://www.petra.gov.my/assets/img/official-logo.png",
+    "building": {
+      "asset": "menara-petra",
+      "name": [
+        "Menara PETRA · 4G3",
+        "Menara PETRA · 4G3"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "nres",
@@ -380,7 +548,15 @@
     "group": 4,
     "keywords": "hutan iklim forest climate",
     "url": "https://www.nres.gov.my/",
-    "artworkSource": "https://www.nres.gov.my/_catalogs/masterpage/Gp-pro/assets/img/nresMS.png"
+    "artworkSource": "https://www.nres.gov.my/_catalogs/masterpage/Gp-pro/assets/img/nresMS.png",
+    "building": {
+      "asset": "nres-f11",
+      "name": [
+        "NRES · Blok F11",
+        "NRES · Block F11"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "kpkm",
@@ -396,7 +572,15 @@
     "group": 4,
     "keywords": "tani padi farming",
     "url": "https://www.kpkm.gov.my/",
-    "reference": "https://www.kpkm.gov.my/bm/hubungi-kami/pautan-jabatan-dan-agensi"
+    "reference": "https://www.kpkm.gov.my/bm/hubungi-kami/pautan-jabatan-dan-agensi",
+    "building": {
+      "asset": "wisma-tani-4g1",
+      "name": [
+        "Wisma Tani · 4G1",
+        "Wisma Tani · 4G1"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "kpk",
@@ -412,7 +596,15 @@
     "group": 4,
     "keywords": "sawit getah palm rubber",
     "url": "https://www.kpk.gov.my/",
-    "reference": "https://www.kpk.gov.my/kpk/hubungi-kami/agensi-dan-majlis"
+    "reference": "https://www.kpk.gov.my/kpk/hubungi-kami/agensi-dan-majlis",
+    "building": {
+      "asset": "imi-putrajaya",
+      "name": [
+        "Kompleks 2G4 · JIM / KPK",
+        "2G4 Complex · JIM / KPK"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "digital",
@@ -428,7 +620,15 @@
     "group": 5,
     "keywords": "pendigitalan digitalisation",
     "url": "https://www.digital.gov.my/",
-    "reference": "https://www.digital.gov.my/en-GB/profil-kementerian"
+    "reference": "https://www.digital.gov.my/en-GB/profil-kementerian",
+    "building": {
+      "asset": "menara-pjh",
+      "name": [
+        "Menara PjH",
+        "Menara PjH"
+      ],
+      "illustrative": false
+    }
   },
   {
     "id": "mosti",
@@ -445,7 +645,15 @@
     "keywords": "penyelidikan research",
     "url": "https://www.mosti.gov.my/",
     "reference": "https://www.mosti.gov.my/struktur-organisasi/",
-    "artworkSource": "https://www.mosti.gov.my/wp-content/uploads/2021/05/MOSTI-LOGO-BM-transparent.png"
+    "artworkSource": "https://www.mosti.gov.my/wp-content/uploads/2021/05/MOSTI-LOGO-BM-transparent.png",
+    "building": {
+      "asset": "ministry",
+      "name": [
+        "Bangunan ilustrasi",
+        "Illustrative building"
+      ],
+      "illustrative": true
+    }
   },
   {
     "id": "komunikasi",
@@ -461,7 +669,15 @@
     "group": 5,
     "keywords": "media penyiaran broadcasting",
     "url": "https://www.komunikasi.gov.my/",
-    "artworkSource": "https://prisma.komunikasi.gov.my/JATA_KEMENTERIAN_KOMUNIKASI.png"
+    "artworkSource": "https://prisma.komunikasi.gov.my/JATA_KEMENTERIAN_KOMUNIKASI.png",
+    "building": {
+      "asset": "ministry",
+      "name": [
+        "Bangunan ilustrasi",
+        "Illustrative building"
+      ],
+      "illustrative": true
+    }
   },
   {
     "id": "motac",
@@ -478,6 +694,14 @@
     "keywords": "muzium museum travel",
     "url": "https://www.motac.gov.my/",
     "reference": "https://www.motac.gov.my/jabatan-agensi/",
-    "artworkSource": "https://www.motac.gov.my/wp-content/uploads/2025/10/logo_jata_2022_bm-1.png"
+    "artworkSource": "https://www.motac.gov.my/wp-content/uploads/2025/10/logo_jata_2022_bm-1.png",
+    "building": {
+      "asset": "motac-tower-1",
+      "name": [
+        "MOTAC · Menara 1",
+        "MOTAC · Tower 1"
+      ],
+      "illustrative": false
+    }
   }
 ]
