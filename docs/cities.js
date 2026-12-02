@@ -1,3 +1,4 @@
+import {attachWorld} from './world/view.js';
 import {bounds, locations} from './locations.js';
 import {poster,pmOffice} from './buildings.js';
 
@@ -8,7 +9,7 @@ const copy = [
 ];
 
 const northing=lat=>Math.asinh(Math.tan(lat*Math.PI/180));
-function project(city,lon,lat) {
+export function project(city,lon,lat) {
   const [west,south,east,north]=bounds[city];
   return [(lon-west)/(east-west)*100,(northing(north)-northing(lat))/(northing(north)-northing(south))*100];
 }
@@ -123,7 +124,7 @@ function citySheet(city,byId,lang,portfolioLabel) {
   section.append(bar,scroller);
   return {section,legend,scroller};
 }
-export function renderCities({host,results,lang,requestedCity,choose,portfolioLabel}) {
+export function renderCities({host,results,allSites,lang,requestedCity,choose,portfolioLabel}) {
   const c=copy[lang];
   const byId=new Map(results.map(item=>[item.id,item]));
   const spread=tag('div','atlas-spread');
@@ -165,7 +166,19 @@ export function renderCities({host,results,lang,requestedCity,choose,portfolioLa
       scroller.scrollLeft=pins.reduce((sum,pin)=>sum+pin.offsetLeft,0)/pins.length-scroller.clientWidth/2;
     }
   }
-  if(requestedCity && sheets[requestedCity] && !host.dataset.openedCity){
+  attachWorld(host,{results,allSites,lang,requestedCity,choose,portfolioLabel,onMode(is3d){
+    host.classList.toggle('atlas-in-3d',is3d);
+    const kl=sheets.kl;
+    if(kl) {
+      if(is3d){keys.prepend(kl.legend);kl.legend.querySelector('h4').textContent=cityNames.kl;}
+      else{kl.section.append(kl.legend);kl.legend.querySelector('h4').textContent=c.key+' · '+cityNames.kl;}
+    }
+    if(is3d&&!keys.isConnected)host.append(keyTitle,keys);
+    if(!is3d&&!keys.childElementCount){keys.remove();keyTitle.remove();}
+    if(is3d)note.firstChild.textContent=(lang?'An illustrated garden joins two city maps at different scales. ':'Taman ilustrasi menghubungkan dua peta bandar pada skala berbeza. ')+c.note.slice(c.note.indexOf('●'))+(results.some(item=>item.building.illustrative)?' '+c.generic:'');
+    else note.firstChild.textContent=c.note+(results.some(item=>item.building.illustrative)?' '+c.generic:'');
+  }});
+  if(!host.classList.contains('atlas-in-3d') && requestedCity && sheets[requestedCity] && !host.dataset.openedCity){
     host.dataset.openedCity=requestedCity;
     if(matchMedia('(max-width: 1099px)').matches)
       sheets[requestedCity].section.scrollIntoView({block:'start'});

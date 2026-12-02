@@ -1,3 +1,4 @@
+import {closeWorld} from './world/view.js';
 import {locations,gazetteer} from './locations.js';
 import {cityNames,renderCities} from './cities.js';
 import {pmOffice, showBuilding} from './buildings.js';
@@ -80,6 +81,7 @@ function station(item, css) {
 }
 function render() {
   const c = copy[lang], list = $('lines');
+  if(view!=='cities'||!ready)closeWorld();
   $('board').classList.toggle('city-board',view === 'cities');
   for (const id of ['cities','map','web','list']) setPressed(id,view === id);
   $('boardTitle').textContent = c[view + 'Title'];
@@ -97,11 +99,12 @@ function render() {
   $('count').textContent = results.length + ' / ' + items.length + ' ' + c.count;
   if(view === 'cities') $('count').textContent=results.length+' / '+(items.length+1)+' '+(lang?'sites':'lokasi');
   if (!results.length) {
+    closeWorld();
     list.append(element('p',c.empty,'empty'));
     $('reset').hidden = false; $('reset').textContent = c.reset; return;
   }
   if (view === 'cities') {
-    renderCities({host:list,results,lang,requestedCity,portfolioLabel,choose:id=>{
+    renderCities({host:list,results,allSites:[...items,pmOffice],lang,requestedCity,portfolioLabel,choose:id=>{
       requestedCity=id;list.dataset.openedCity=id;syncURL();
     }});
     return;

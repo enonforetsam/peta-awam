@@ -268,3 +268,42 @@ dialog{color:var(--ink);background:var(--paper);width:min(500px,92vw);max-height
  .city-board .boardhead {align-items:end;gap:6px}.city-board #count {font-size:11px}
  .views {flex-wrap:wrap}.views button {font-size:13px;padding:0 8px}
 }
+/* The 2D gazetteer remains available on devices without WebGL. */
+.atlas-in-3d .atlas-spread,.atlas-in-3d .atlas-jumps,.atlas-in-3d .atlas-hint {display:none}
+.world-widget {margin-top:14px}
+.world-widget [hidden] {display:none!important}
+.world-bar,.world-choices,.world-tools {display:flex;align-items:center;gap:5px}
+.world-bar {justify-content:space-between;flex-wrap:wrap;margin-bottom:9px}
+.world-button {min-height:38px;border-radius:7px;padding:5px 12px;background:#f4eedb;color:#244a40;border:1px solid #b7bea5;font-size:13px;font-weight:700}
+.world-button[aria-pressed=true] {color:#fff9e4;background:#1c594a}
+.world-button[data-action=kl][aria-pressed=true] {background:#87492e}
+.world-button:disabled {opacity:.42;cursor:default}
+.world-tools .world-button {min-width:36px;padding:3px 8px;font-size:20px}
+.world-tools .world-button[data-action=switch] {font-size:13px;margin-left:4px}
+.world-frame {position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(340px,45vw,670px);border:1px solid #9cab92;border-radius:14px;
+  background:radial-gradient(ellipse at 52% 42%,#f3f3d8 0%,#e5edd7 49%,#c9e1d2 100%)}
+.world-frame canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.world-frame canvas:active {cursor:grabbing}
+.world-labels {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.world-name,.world-city {position:absolute;transform:translateX(-50%);white-space:nowrap}
+.world-city {background:#fff4d8eb;border:1px solid #8b956b;border-radius:3px;padding:1px 8px;
+ color:#215845;font:italic 700 clamp(13px,1.4vw,22px)/1.25 Georgia,serif;box-shadow:1px 2px 0 #55684135}
+.world-city.kl {color:#85452e}
+.world-name {pointer-events:auto;min-height:0;padding:1px 3px;border:1px solid #748473;border-radius:3px;background:#fff;color:#141b18;
+ font:750 10px/1.1 ui-monospace,monospace;display:inline-flex;align-items:center;box-shadow:0 1px 2px #36432c45}
+.world-name .portfolio-label {background:transparent;border:0;box-shadow:none;padding:0;gap:2px;color:inherit}
+.world-name .portfolio-label img {width:15px;height:13px}.world-name .portfolio-label b {color:inherit;font:inherit}
+.world-help,.world-status {font-size:12px;color:#405e50;margin:6px 0}
+.world-status {font-weight:650}
+.atlas-in-3d .atlas-keys {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px}
+.atlas-in-3d .atlas-keys .city-key:only-child {grid-column:1/-1}
+.atlas-in-3d .atlas-keys .kl .city-index {grid-template-columns:1fr}
+.atlas-in-3d .atlas-keys .putrajaya .city-index {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px) {
+ .world-frame {height:clamp(235px,70vw,370px)}
+ .world-button {min-height:40px;padding:5px 8px;font-size:12px}
+ .world-bar {gap:7px}.world-tools {margin-left:auto}
+ .world-name {font-size:9px}
+ .atlas-in-3d .atlas-keys {grid-template-columns:1fr}
+ .atlas-in-3d .atlas-keys .putrajaya .city-index {grid-template-columns:1fr}
+}

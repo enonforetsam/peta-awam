@@ -1,0 +1,7 @@
+{
+  "width": 210, "depth": 99,
+  "cities": {
+    "kl": {"west": -98, "north": -29, "width": 93, "depth": 56.0755},
+    "putrajaya": {"west": -6, "north": -37, "width": 105, "depth": 73.7163}
+  }
+}
