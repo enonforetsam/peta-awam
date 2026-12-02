@@ -246,3 +246,32 @@ dialog{color:var(--ink);background:var(--paper);width:min(500px,92vw);max-height
  .city-board .boardhead {align-items:end;gap:6px}.city-board #count{font-size:11px}
  .views {flex-wrap:wrap}.views button {font-size:13px;padding:0 8px}
 }
+
+.city-folio {
+  display:flex;flex-direction:column;align-items:flex-start;
+  min-height:94px;padding:16px 20px;margin-bottom:8px;justify-content:center;
+  border-radius:9px;background-color:#fbf3d5;background-size:auto,cover;background-position:center,center 46%;
+  background-image:linear-gradient(90deg,#fff6de 5%,#fff6def5 30%,#fff6de94 56%,transparent 79%),url('./cities/putrajaya.webp')
+}
+.city-folio.kl {background-image:linear-gradient(90deg,#fff2d9 5%,#fff2d9f5 30%,#fff2d994 56%,transparent 79%),url('./cities/kl.webp')}
+.city-folio p {max-width:48ch;margin-top:4px;color:#294b39}
+.city-compass {position:absolute;left:13px;top:12px;display:grid;justify-items:center;color:#194937;
+  font:bold 12px/1 Georgia,serif;background:#fff7dccc;border-radius:20px;padding:6px 8px;pointer-events:none}
+.city-compass:before {content:'▲';font:16px/1 Georgia,serif}
+.city-leaders {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map-leader {color:#174d49}.kl .map-leader {color:#793c31}
+.map-leader line {stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.map-leader .underlay {stroke:#fff9d9;stroke-width:3.6}
+.map-leader circle {fill:currentColor;stroke:white;stroke-width:1.3;vector-effect:non-scaling-stroke}
+.map-leader.complex circle,.map-leader.area circle {fill:#fffbea;stroke:currentColor;stroke-width:2}
+.map-leader.highlight {color:#122c35}.map-leader.highlight line:not(.underlay) {stroke-width:3}
+.map-landmark {position:absolute;pointer-events:none;color:#315b54;font:italic 650 clamp(10px,1.15cqw,16px)/1.05 Georgia,serif;
+  text-shadow:0 1px 2px #fffce9,1px 0 2px #fffce9,-1px 0 2px #fffce9;white-space:nowrap;transform:translateX(-50%)}
+.map-landmark {margin-top:3px}
+.city-footnote {line-height:1.7}.map-attribution {color:inherit}
+@media(max-width:700px) {
+ .city-folio {min-height:84px;padding:12px;background-size:auto,auto 180%}
+ .city-folio p {max-width:64%}
+ .city-stage.kl .map-landmark {font-size:8px}
+ .city-stage.kl .map-leader circle {r:6px}
+}

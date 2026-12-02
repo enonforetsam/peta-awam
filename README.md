@@ -40,7 +40,9 @@ The site hosts its own preview images and glTF binary files. Hovering a building
 
 ## Illustrated city maps
 
-The default view opens the Putrajaya visitor map. Switch to Kuala Lumpur or use the numbered map key to select a building. Each sheet uses original scenic artwork and schematic marker positions. Headquarters city assignments come from official address sources, linked in each profile. The 28 portfolios split into 25 in Putrajaya and three in Kuala Lumpur (KKR, MITI and MINDEF). Perdana Putra is an additional Putrajaya site. Numbering stays fixed when search or topic filters change.
+The default view opens the Putrajaya visitor map. Switch to Kuala Lumpur or use the numbered map key to select a building. Each sheet pairs original scenic artwork with a north-up illustrated basemap. Roads, parks and water are rendered from OpenStreetMap via the [Atlas Rakyat Malaysia PMTiles archive](https://atlas-rakyat-maps.danial-alias1.workers.dev/malaysia.pmtiles). Location dots and the basemap use the same Web Mercator projection and bounds. Short lines connect displaced miniatures to their dots. Filled dots identify named buildings and open circles mark complexes or approximate areas. Headquarters city assignments come from official address sources, linked in each profile. The 28 portfolios split into 25 in Putrajaya and three in Kuala Lumpur (KKR, MITI and MINDEF). Perdana Putra is an additional Putrajaya site. Numbering stays fixed when search or topic filters change.
+
+The [coordinate register](docs/locations.js) records the source, WGS84 point, precision and label offset for each site. Putrajaya points use the [Malaysian geographical names gazetteer](https://mygeoname.mygeoportal.gov.my/exportpdf00.jsp?kodnegeri=16). Shared compounds retain a common anchor. Offsets are percentage points of the sheet and affect the miniature only. Basemap data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 [Putrajaya sheet](https://enonforetsam.github.io/peta-awam/?view=cities) · [Kuala Lumpur sheet](https://enonforetsam.github.io/peta-awam/?view=cities&city=kl)
 

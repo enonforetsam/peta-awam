@@ -1,3 +1,4 @@
+import {locations,gazetteer} from './locations.js';
 import {cityNames,renderCities} from './cities.js';
 import {pmOffice, showBuilding} from './buildings.js';
 import {renderWeb, compactWeb} from './web.js';
@@ -148,6 +149,9 @@ function showProfile() {
   const links=$('links');
   links.replaceChildren(link(c.site+' · '+new URL(item.url).hostname.replace(/^www\./,''),item.url));
   links.append(link((lang?'Headquarters':'Ibu pejabat')+' · '+cityNames[item.hq.city],item.hq.source));
+  const locationRecord=locations[item.hq.city][item.id];
+  const precision={building:['Bangunan','Building'],complex:['Anggaran kompleks','Approximate complex'],area:['Anggaran kawasan','Approximate area']}[locationRecord.precision][lang];
+  links.append(link(precision+' · '+locationRecord.site,locationRecord.source==='gazetteer'?gazetteer:locationRecord.source));
   if(item.reference) links.append(link(c.reference,item.reference));
   if(item.artworkSource) links.append(link(['Lihat logo di laman rasmi','View artwork on the official site'][lang],item.artworkSource));
   if(item.tasks) {
