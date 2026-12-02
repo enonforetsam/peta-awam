@@ -1,5 +1,7 @@
 import * as T from '../vendor/three-atlas-r180.js';
-import {parkHeight,plantParkland} from './parkland.js';
+import {paperPlantShapes,paperPlanting,plantForegroundCuttings} from './paper-foliage.js';
+import {paperFinish} from './paper.js';
+import {parkHeight,parkReliefHeight,plantParkland} from './parkland.js';
 
 export function elevation(x,z) {
   const rim=Math.min(1.3,Math.max(0,(Math.abs(z)-32)/16));
@@ -26,12 +28,12 @@ function groundAxis(core) {
 function terrain(scene,layout,texture) {
   const xs=groundAxis(142),zs=groundAxis(92);
   const positions=[],uv=[],colors=[],indices=[];
-  const pasture=new T.Color(0xa7c968),wood=new T.Color(0x59984f),color=new T.Color(),upland=new T.Color(0x578c66);
+  const pasture=new T.Color(0xb4c579),wood=new T.Color(0x4b8758),color=new T.Color(),upland=new T.Color(0x427864);
   for(let row=0;row<zs.length;row++)for(let col=0;col<xs.length;col++){
     const x=xs[col],z=zs[row];
     const wash=.49+.21*Math.sin(x*.093+z*.064)+.17*Math.sin(z*.117-x*.028)+.12*Math.cos(x*.04-z*.135);
     color.copy(pasture).lerp(wood,wash);
-    const y=elevation(x,z);
+    const y=elevation(x,z)-parkReliefHeight(x,z);
     if(Math.abs(z)>42||Math.abs(x)>101)color.lerp(upland,Math.min(.75,Math.max(0,y-4)*.055));
     positions.push(x,y,z);uv.push(x/layout.width+.5,.5-z/layout.depth);colors.push(color.r,color.g,color.b);
     if(row&&col){
@@ -54,7 +56,7 @@ function terrain(scene,layout,texture) {
       diffuseColor.rgb *= mix(vColor, texture2D(map, vMapUv).rgb, ink);
     `).replace('#include <color_fragment>','');
   };
-  const ground=new T.Mesh(mesh,material);ground.receiveShadow=true;scene.add(ground);
+  const ground=new T.Mesh(mesh,paperFinish(material));ground.receiveShadow=true;scene.add(ground);
 }
 
 export function addLandscape(scene,layout,texture,sites) {
@@ -63,7 +65,7 @@ export function addLandscape(scene,layout,texture,sites) {
     block:new T.BoxGeometry(1,1,1),round:new T.SphereGeometry(.5,12,8),
     leaf:new T.IcosahedronGeometry(.53,1),post:new T.CylinderGeometry(.5,.5,1,12),
     taper:new T.CylinderGeometry(.34,.5,1,10),spire:new T.ConeGeometry(.5,1,10),
-    roof:new T.ConeGeometry(.7,1,4)
+    roof:new T.ConeGeometry(.7,1,4),...paperPlantShapes()
   };
   const batches=new Map(),origin=new T.Object3D();
   function prop(shape,x,y,z,w,h,d,color,rotation=0,tilt=0){
@@ -73,36 +75,30 @@ export function addLandscape(scene,layout,texture,sites) {
   }
   let sequence=3206;
   function rand(){sequence=(1664525*sequence+1013904223)>>>0;return sequence/4294967296;}
-  function tree(x,z,size=1,pink=false){
-    const y=elevation(x,z),c=pink?0xe88983:[0x528a4d,0x6ba94a,0x24755d,0x80ab43][Math.floor(rand()*4)];
-    prop('post',x,y+.76*size,z,.24*size,1.52*size,.24*size,0x936b43);
-    prop('leaf',x,y+2.03*size,z,2.3*size,2.55*size,2.05*size,c,rand()*3);
-    prop('leaf',x-.52*size,y+2.37*size,z+.18*size,1.22*size,1.31*size,1.28*size,pink?0xffb09d:0x9cc658);
-  }
-  function palm(x,z,s,y=elevation(x,z)){
-    prop('taper',x,y+1.85*s,z,.34*s,3.7*s,.34*s,0x956b46);
-    for(let i=0;i<7;i++){
-      const a=i*.8976;
-      prop('leaf',x+.63*s*Math.cos(a),y+3.64*s,z+.63*s*Math.sin(a),2.25*s,.37*s,.68*s,i%2?0x468d52:0x79af51,-a);
-    }
-  }
+  const {tree,palm}=paperPlanting(prop,elevation,rand);
   function pavilion(x,z,s){
     const y=elevation(x,z);
-    prop('block',x,y+.17*s,z,3.7*s,.34*s,3*s,0xf3d992);
-    for(const a of [-1,1])for(const b of [-1,1])prop('post',x+a*1.3*s,y+1.1*s,z+b*s,.24*s,2*s,.24*s,0xad6344);
-    prop('roof',x,y+2.64*s,z,4.1*s,1.65*s,3.7*s,0xd96140,Math.PI/4);
+    prop('block',x,y+.15*s,z,3.72*s,.30*s,3.12*s,0xbc8250);
+    prop('block',x,y+.35*s,z,3.82*s,.14*s,3.18*s,0xf2d59b);
+    for(const a of [-1,1])for(const b of [-1,1])prop('post',x+a*1.3*s,y+1.1*s,z+b*s,.24*s,2*s,.24*s,0x98683c);
+    prop('roof',x,y+2.55*s,z,4.45*s,1.48*s,4.02*s,0xf0b881,Math.PI/4);
+    prop('roof',x,y+2.70*s,z,4.28*s,1.60*s,3.88*s,0xc56d48,Math.PI/4);
   }
   function towers(x,z){
     const y=elevation(x,z);
+    prop('block',x,y+.10,z,5.74,.20,2.98,0xba9a75);
+    prop('block',x,y+.25,z,5.65,.12,2.87,0xf0debb);
     for(const offset of [-1.45,1.45]){
       const tx=x+offset;
       for(const [base,h,w] of [[0,4.6,2],[4.6,3.5,1.65],[8.1,2.2,1.27],[10.3,1,.86]]){
-        prop('taper',tx,y+base+h/2,z,w,h,w,0x8ebcca);
-        for(let i=.2;i<h;i+=.59)prop('post',tx,y+base+i,z,w*(1-.25*i/h)+.1,.12,w*(1-.25*i/h)+.1,0xe2e8da);
+        prop('taper',tx,y+base+h/2,z,w,h,w,0x8a9e9a);
+        for(let i=.2;i<h;i+=.59)prop('post',tx,y+base+i,z,w*(1-.25*i/h)+.1,.12,w*(1-.25*i/h)+.1,0xf8edd3);
       }
       prop('spire',tx,y+12.45,z,.67,2.4,.67,0xe8e3cc);
     }
-    prop('block',x,y+5.7,z,2.9,.52,.67,0x719799);
+    prop('block',x,y+5.66,z,2.9,.45,.58,0x67857e);
+    prop('block',x,y+5.96,z,2.93,.14,.77,0xf3e3c5);
+    for(const sign of [-1,1])prop('block',x+sign*.59,y+5.06,z,.11,1.16,.13,0xd7d7bb,0,-sign*.63);
   }
   function tower(x,z){
     const y=elevation(x,z);
@@ -114,16 +110,28 @@ export function addLandscape(scene,layout,texture,sites) {
   }
   function mosque(x,z){
     const y=elevation(x,z);
-    prop('block',x,y+.75,z,4.2,1.5,3.9,0xffc9af);
-    prop('round',x,y+1.72,z,3.25,3.3,3.25,0xee839c);
-    prop('spire',x,y+3.58,z,.32,.7,.32,0xe8aa3b);
-    for(const a of [-1,1])for(const b of [-1,1]){
-      prop('post',x+a*1.9,y+.98,z+b*1.62,.48,1.98,.48,0xe8a289);
-      prop('round',x+a*1.9,y+2.02,z+b*1.62,.62,.7,.62,0xe787a4);
+    prop('block',x,y+.10,z,5.25,.20,4.63,0xbb916e);
+    prop('block',x,y+.27,z,5.10,.15,4.47,0xf6dec0);
+    prop('block',x,y+1.01,z,4.32,1.36,3.84,0xedb39c);
+    prop('block',x,y+1.73,z,4.60,.17,4.05,0xffd7b9);
+    // Tiny printed recesses in the two arcades make the miniature legible from every side.
+    for(const side of [-1,1]){
+      for(const offset of [-1.32,-.44,.44,1.32])
+        prop('arch',x+offset,y+.96,z+side*1.929,.54,1.08,1,0x896557,side>0?0:Math.PI);
+      for(const offset of [-1.17,0,1.17])
+        prop('arch',x+side*2.169,y+.96,z+offset,.55,1.08,1,0x986b58,side*Math.PI/2);
     }
-    prop('post',x+2.8,y+2.65,z-.85,.55,5.3,.55,0xf3b8a0);
-    prop('post',x+2.8,y+4.64,z-.85,.87,.27,.87,0xffccc0);
-    prop('spire',x+2.8,y+5.68,z-.85,.68,.95,.68,0xe68796);
+    prop('post',x,y+1.91,z,2.99,.36,2.99,0xca8e7a);
+    prop('post',x,y+2.10,z,3.13,.12,3.13,0xffd5b9);
+    prop('dome',x,y+2.14,z,3.24,1.60,3.24,0xe28f9a);
+    prop('spire',x,y+3.96,z,.23,.54,.23,0xd8ae56);
+    for(const a of [-1,1])for(const b of [-1,1]){
+      prop('post',x+a*1.88,y+1.16,z+b*1.65,.48,1.7,.48,0xf0bea4);
+      prop('dome',x+a*1.88,y+2.01,z+b*1.65,.71,.42,.71,0xd999a4);
+    }
+    prop('taper',x+2.80,y+2.72,z-.85,.63,5.39,.63,0xf3c1a9);
+    for(const h of [2.39,3.61,4.79])prop('post',x+2.8,y+h,z-.85,.79,.13,.79,0xf8d8bd);
+    prop('spire',x+2.8,y+5.68,z-.85,.67,.88,.67,0xd78890);
   }
   function horse(x,z) {
     const y=elevation(x,z);prop('round',x,y+.83,z,1.55,.84,.62,0xaa5b37);
@@ -178,10 +186,37 @@ export function addLandscape(scene,layout,texture,sites) {
     const p=onSheet(layout.cities[id],u,v);
     for(let i=0;i<8;i++)tree(p.x+(rand()-.5)*5,p.z+(rand()-.5)*4,.76+rand()*.55,i===2);
   }
+  // A suspended paper walkway forms a single scenic vignette in the KL-side woodland.
+  const start={x:-58,z:-41},end={x:-44,z:-37.8};
+  const dx=end.x-start.x,dz=end.z-start.z,length=Math.hypot(dx,dz),angle=-Math.atan2(dz,dx);
+  const sideX=-dz/length,sideZ=dx/length;
+  const startY=elevation(start.x,start.z)+3.5,endY=elevation(end.x,end.z)+3.1;
+  const deckY=t=>(1-t)*startY+t*endY-1.48*Math.sin(Math.PI*t);
+  for(let n=0;n<24;n++){
+    const t=(n+.5)/24,x=start.x+t*dx,z=start.z+t*dz,y=deckY(t);
+    const slope=Math.atan2(deckY((n+1)/24)-deckY(n/24),length/24);
+    prop('block',x,y,z,length/24+.02,.19,1.48,n%3?0xd09c63:0xc18c57,angle,slope);
+    for(const side of [-.70,.70]){
+      const px=x+sideX*side,pz=z+sideZ*side;
+      prop('block',px,y+.84,pz,length/24+.06,.10,.10,0xbb884c,angle,slope);
+      if(n%3===0)prop('block',px,y+.41,pz,.11,.91,.11,0x9d6b3d);
+    }
+  }
+  for(const [p,y] of [[start,startY],[end,endY]]){
+    prop('block',p.x,y,p.z,2.35,.32,2.25,0xc69560,angle);
+    for(const side of [-.88,.88]){
+      const x=p.x+sideX*side,z=p.z+sideZ*side,foot=elevation(x,z)-.24;
+      prop('block',x,(y+foot)/2,z,.22,y-foot,.22,0x976b46);
+    }
+  }
+  tree(start.x-2.5,start.z+.55,1.65,false,'rain');
+  tree(end.x+2.3,end.z-1.75,1.5,false,'rain');
   plantParkland(scene,{prop,tree,palm,pavilion,rand,height:elevation});
-  const mat=new T.MeshStandardMaterial({roughness:.95});
+  plantForegroundCuttings(prop,elevation);
+  const mat=paperFinish(new T.MeshStandardMaterial({roughness:1}));
+  const printed=paperFinish(new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide}));
   for(const [shape,items] of batches){
-    const mesh=new T.InstancedMesh(shapes[shape],mat,items.length);
+    const geo=shapes[shape],mesh=new T.InstancedMesh(geo,geo.hasAttribute('color')?printed:mat,items.length);
     items.forEach(([matrix,color],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color));});
     mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
   }

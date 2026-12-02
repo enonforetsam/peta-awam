@@ -1,4 +1,5 @@
 import * as T from '../vendor/three-atlas-r180.js';
+import {buildingStands,preparePaperModel} from './paper-buildings.js';
 import {locations} from '../locations.js';
 import {project} from '../cities.js';
 import {addLandscape,elevation,onSheet} from './landscape.js';
@@ -11,12 +12,12 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
   canvas.tabIndex=0;canvas.setAttribute('role','region');frame.prepend(canvas);
   const overlay=document.createElement('div');overlay.className='world-labels';frame.append(overlay);
   const world=new T.Scene(),camera=new T.OrthographicCamera(-100,100,55,-55,.1,3500);
-  world.background=new T.Color(0x92bd68);
+  world.background=new T.Color(0x8da562);
   const controls=new T.OrbitControls(camera,canvas);
   controls.enableDamping=false;controls.minPolarAngle=.13;controls.maxPolarAngle=1.18;
   controls.minZoom=.70;controls.maxZoom=7;controls.rotateSpeed=.7;controls.zoomSpeed=.88;
-  world.add(new T.HemisphereLight(0xfff5dc,0xb6c8bb,1.66));
-  const sun=new T.DirectionalLight(0xffefcc,2.05);sun.position.set(-48,106,53);
+  world.add(new T.HemisphereLight(0xfff3da,0xc0b596,1.52));
+  const sun=new T.DirectionalLight(0xffefd9,2.14);sun.position.set(-65,104,52);
   sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
   Object.assign(sun.shadow.camera,{left:-121,right:121,top:99,bottom:-99,near:1,far:260});
   sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.13;sun.shadow.bias=-.00018;world.add(sun);
@@ -189,9 +190,12 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
     }
     addLandscape(world,layout,texture,sites);
     center(requested||'all');update(allowed,locale,requested);
+    const makeStand=buildingStands();
     await Promise.all(sites.map(async site=>{
       const asset=site.item.building.asset;
-      if(!assets.has(asset))assets.set(asset,loader.loadAsync('./buildings/'+asset+'.glb'));
+      if(!assets.has(asset))assets.set(asset,loader.loadAsync('./buildings/'+asset+'.glb').then(result=>{
+        preparePaperModel(result.scene);return result;
+      }));
       const {scene:model}=await assets.get(asset);
       if(!alive){releaseTree(model);disposeResources();return;}
       const object=model.clone(true);object.rotation.y=-.40;
@@ -200,7 +204,11 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
       const scale=Math.min(sz/Math.max(dims.x,dims.z),sz*1.16/dims.y);
       object.scale.setScalar(scale);box=new T.Box3().setFromObject(object);
       const mid=box.getCenter(new T.Vector3()),p=site.place;
-      object.position.set(p.x-mid.x,elevation(p.x,p.z)-box.min.y,p.z-mid.z);
+      const baseY=elevation(p.x,p.z)-.09;
+      const stand=makeStand(dims.x*scale,dims.z*scale);
+      stand.position.set(p.x,baseY,p.z);
+      stand.userData.portfolio=site.item.id;site.group.add(stand);selectables.push(stand);
+      object.position.set(p.x-mid.x,baseY+.53-box.min.y,p.z-mid.z);
       object.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.userData.portfolio=site.item.id;selectables.push(m);}});
       site.group.add(object);site.caption.z=p.z+Math.min(sz*.5,Math.max(1.6,dims.z*scale*.48));
       renderer.shadowMap.needsUpdate=true;invalidate();
