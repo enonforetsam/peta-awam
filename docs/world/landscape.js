@@ -1,4 +1,5 @@
 import * as T from '../vendor/three-atlas-r180.js';
+import {parkHeight,plantParkland} from './parkland.js';
 
 export function elevation(x,z) {
   const rim=Math.min(1.3,Math.max(0,(Math.abs(z)-32)/16));
@@ -6,7 +7,8 @@ export function elevation(x,z) {
   const ridges=hill(-76,-31,16,9,6.5)+hill(-54,-38,19,8,7.5)+hill(-15,-37,13,9,6)+hill(49,-42,18,7,5)+hill(-68,34,17,8,3.4);
   const beyond=Math.min(1,Math.max(0,(Math.abs(z)-42)/23,(Math.abs(x)-98)/23));
   const rolling=2.3*Math.sin(x*.061+z*.047)+1.9*Math.cos(z*.089-x*.032)+1.1*Math.sin(x*.116-z*.072);
-  return beyond*beyond*(3-2*beyond)*rolling+ridges+.13*Math.sin(x*.17+z*.13)+.13*Math.cos(z*.23)+rim*rim*(1.8+.8*Math.sin(x*.13));
+  const base=beyond*beyond*(3-2*beyond)*rolling+ridges+.13*Math.sin(x*.17+z*.13)+.13*Math.cos(z*.23)+rim*rim*(1.8+.8*Math.sin(x*.13));
+  return parkHeight(x,z,base);
 }
 export function onSheet(sheet,u,v) {
   return {x:sheet.west+sheet.width*u,z:sheet.north+sheet.depth*v};
@@ -22,14 +24,16 @@ function groundAxis(core) {
   return [...positive.map(n=>-n).reverse(),0,...positive];
 }
 function terrain(scene,layout,texture) {
-  const xs=groundAxis(106),zs=groundAxis(50);
+  const xs=groundAxis(142),zs=groundAxis(92);
   const positions=[],uv=[],colors=[],indices=[];
-  const pasture=new T.Color(0xa7c968),wood=new T.Color(0x59984f),color=new T.Color();
+  const pasture=new T.Color(0xa7c968),wood=new T.Color(0x59984f),color=new T.Color(),upland=new T.Color(0x578c66);
   for(let row=0;row<zs.length;row++)for(let col=0;col<xs.length;col++){
     const x=xs[col],z=zs[row];
     const wash=.49+.21*Math.sin(x*.093+z*.064)+.17*Math.sin(z*.117-x*.028)+.12*Math.cos(x*.04-z*.135);
     color.copy(pasture).lerp(wood,wash);
-    positions.push(x,elevation(x,z),z);uv.push(x/layout.width+.5,.5-z/layout.depth);colors.push(color.r,color.g,color.b);
+    const y=elevation(x,z);
+    if(Math.abs(z)>42||Math.abs(x)>101)color.lerp(upland,Math.min(.75,Math.max(0,y-4)*.055));
+    positions.push(x,y,z);uv.push(x/layout.width+.5,.5-z/layout.depth);colors.push(color.r,color.g,color.b);
     if(row&&col){
       const d=row*xs.length+col,c=d-1,b=d-xs.length,a=b-1;
       indices.push(a,c,b,c,d,b);
@@ -75,8 +79,7 @@ export function addLandscape(scene,layout,texture,sites) {
     prop('leaf',x,y+2.03*size,z,2.3*size,2.55*size,2.05*size,c,rand()*3);
     prop('leaf',x-.52*size,y+2.37*size,z+.18*size,1.22*size,1.31*size,1.28*size,pink?0xffb09d:0x9cc658);
   }
-  function palm(x,z,s){
-    const y=elevation(x,z);
+  function palm(x,z,s,y=elevation(x,z)){
     prop('taper',x,y+1.85*s,z,.34*s,3.7*s,.34*s,0x956b46);
     for(let i=0;i<7;i++){
       const a=i*.8976;
@@ -175,16 +178,7 @@ export function addLandscape(scene,layout,texture,sites) {
     const p=onSheet(layout.cities[id],u,v);
     for(let i=0;i<8;i++)tree(p.x+(rand()-.5)*5,p.z+(rand()-.5)*4,.76+rand()*.55,i===2);
   }
-  // Carry the illustrated woodland into every side of the camera overview.
-  for(let grove=0;grove<210;grove++){
-    const cx=(rand()-.5)*410,cz=(rand()-.5)*300;
-    if(Math.abs(cx)<107&&Math.abs(cz)<50)continue;
-    const trees=3+Math.floor(rand()*7);
-    for(let i=0;i<trees;i++){
-      const x=cx+(rand()-.5)*12,z=cz+(rand()-.5)*8;
-      tree(x,z,.53+rand()*.96,rand()<.04);
-    }
-  }
+  plantParkland(scene,{prop,tree,palm,pavilion,rand,height:elevation});
   const mat=new T.MeshStandardMaterial({roughness:.95});
   for(const [shape,items] of batches){
     const mesh=new T.InstancedMesh(shapes[shape],mat,items.length);

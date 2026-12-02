@@ -184,7 +184,7 @@ export function renderCities({host,results,allSites,lang,requestedCity,choose,po
       if(keys.childElementCount)host.append(keyTitle,keys);
       keySlot.replaceChildren();
     }
-    if(is3d)note.firstChild.textContent=(lang?'An illustrated garden joins two city maps at different scales. ':'Taman ilustrasi menghubungkan dua peta bandar pada skala berbeza. ')+c.note.slice(c.note.indexOf('●'))+(results.some(item=>item.building.illustrative)?' '+c.generic:'');
+    if(is3d)note.firstChild.textContent=(lang?'The two city maps have different scales. The surrounding lakes and hills are illustrated scenery. ':'Kedua-dua peta bandar menggunakan skala berbeza. Tasik dan bukit di pinggir peta ialah ilustrasi. ')+c.note.slice(c.note.indexOf('●'))+(results.some(item=>item.building.illustrative)?' '+c.generic:'');
     else note.firstChild.textContent=c.note+(results.some(item=>item.building.illustrative)?' '+c.generic:'');
   }});
   if(!host.classList.contains('atlas-in-3d') && requestedCity && sheets[requestedCity] && !host.dataset.openedCity){
