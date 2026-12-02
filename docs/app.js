@@ -18,7 +18,7 @@ const copy = [
 const params = new URLSearchParams(location.search);
 let lang = params.get('lang') === 'en' ? 1 : 0;
 let view = ['map','web','list','cities'].includes(params.get('view')) ? params.get('view') : 'cities';
-let requestedCity = params.get('city') === 'kl' ? 'kl' : 'putrajaya';
+let requestedCity = Object.hasOwn(cityNames,params.get('city')) ? params.get('city') : null;
 let items = [];
 let ready = false;
 let failed = false;
@@ -34,7 +34,7 @@ function syncURL() {
   const url = new URL(location.href);
   if (lang) url.searchParams.set('lang','en'); else url.searchParams.delete('lang');
   url.searchParams.set('view',view);
-  if(view === 'cities' && requestedCity === 'kl') url.searchParams.set('city','kl'); else url.searchParams.delete('city');
+  if(view === 'cities' && requestedCity) url.searchParams.set('city',requestedCity); else url.searchParams.delete('city');
   history.replaceState(null,'',url);
 }
 function translate() {
@@ -102,8 +102,7 @@ function render() {
   }
   if (view === 'cities') {
     renderCities({host:list,results,lang,requestedCity,portfolioLabel,choose:id=>{
-      requestedCity=id;syncURL();render();
-      list.querySelector('.city-choice[aria-pressed="true"]')?.focus({preventScroll:true});
+      requestedCity=id;list.dataset.openedCity=id;syncURL();
     }});
     return;
   }

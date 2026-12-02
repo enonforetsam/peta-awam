@@ -3,8 +3,8 @@ import {poster,pmOffice} from './buildings.js';
 
 export const cityNames = {putrajaya:'Putrajaya',kl:'Kuala Lumpur'};
 const copy = [
-  {count:'lokasi', key:'Petunjuk peta', hint:'Pilih bangunan atau nombor untuk membuka profil dan miniatur 3D.', note:'● Bangunan   ○ Kompleks atau kawasan (anggaran). Garisan menghubungkan miniatur dengan lokasi pada peta.', swipe:'Leret untuk meneroka peta', generic:'* Bangunan ilustrasi', office:'Pejabat Perdana Menteri'},
-  {count:'sites', key:'Map key', hint:'Select a building or a number to open its profile and 3D miniature.', note:'● Building   ○ Complex or approximate area. Follow each line from the miniature to its location.', swipe:'Swipe to explore the map', generic:'* Illustrative building', office:'Prime Minister’s Office'}
+  {count:'lokasi', key:'Petunjuk peta', hint:'Pilih miniatur untuk melihat kementerian. Leret pada peta untuk meneroka.', note:'Dua bandar dipaparkan pada skala berbeza. ● Bangunan   ○ Kompleks atau kawasan (anggaran). Garisan menghubungkan miniatur dengan lokasi pada peta.', generic:'* Bangunan ilustrasi', office:'Pejabat Perdana Menteri'},
+  {count:'sites', key:'Map key', hint:'Select a miniature to open its profile. Swipe within a map to explore.', note:'Each city has its own map scale. ● Building   ○ Complex or approximate area. Follow each line from the miniature to its location.', generic:'* Illustrative building', office:'Prime Minister’s Office'}
 ];
 
 const northing=lat=>Math.asinh(Math.tan(lat*Math.PI/180));
@@ -26,9 +26,20 @@ function leader(layer,height,anchor,offset,precision) {
   layer.append(g);
   return g;
 }
+// Positions are projected POIs on each city sheet. Widths are illustration sizes.
 const landmarks={
-  putrajaya:[[88.6,21.4,'Taman Rimba Alam'],[33,17.7,'Taman Rekreasi Presint 9'],[47.2,87.6,'Taman Ekuestrian Putrajaya']],
-  kl:[[56,34.2,'Taman Tasik Titiwangsa'],[60.4,67.9,'Menara Berkembar Petronas'],[52.8,76.5,'Menara Kuala Lumpur'],[33.5,91.9,'Taman Botani Perdana']]
+  kl:[
+    [56,34.2,'Taman Tasik Titiwangsa','lake-garden',19],
+    [60.4,67.9,'Menara Berkembar Petronas','petronas',22],
+    [52.8,76.5,'Menara Kuala Lumpur','kl-tower',17],
+    [33.5,91.9,'Taman Botani Perdana','woodland',17]
+  ],
+  putrajaya:[
+    [88.6,21.4,'Taman Rimba Alam','woodland',12],
+    [33,17.7,'Taman Rekreasi Presint 9','lake-garden',10],
+    [51.4,22.8,'Masjid Putra','putra-mosque',11],
+    [47.2,87.6,'Taman Ekuestrian Putrajaya','equestrian',12]
+  ]
 };
 const tag=(type,cls,text)=>{
   const el=document.createElement(type);
@@ -45,23 +56,8 @@ function openButton(item,label,cls) {
   btn.onclick=()=>{location.hash=item.id;};
   return btn;
 }
-export function renderCities({host,results,lang,requestedCity,choose,portfolioLabel}) {
+function citySheet(city,byId,lang,portfolioLabel) {
   const c=copy[lang];
-  const byId=new Map(results.map(item=>[item.id,item]));
-  const counts=Object.fromEntries(Object.keys(locations).map(city=>[city,results.filter(item=>item.hq.city===city).length]));
-  const city=counts[requestedCity] ? requestedCity : Object.keys(locations).find(id=>counts[id]);
-  const nav=tag('div','city-select');
-  nav.setAttribute('role','group');
-  nav.setAttribute('aria-label',lang?'Headquarters city':'Bandar ibu pejabat');
-  for(const [id,title] of Object.entries(cityNames)){
-    const btn=tag('button','city-choice');
-    btn.dataset.city=id;
-    btn.append(tag('span','',title),tag('small','',String(counts[id])));
-    btn.setAttribute('aria-pressed',String(city===id));
-    btn.disabled=!counts[id];
-    btn.onclick=()=>choose(id);
-    nav.append(btn);
-  }
   const scroller=tag('div','city-scroll');
   scroller.tabIndex=0;
   scroller.setAttribute('role','region');
@@ -77,13 +73,17 @@ export function renderCities({host,results,lang,requestedCity,choose,portfolioLa
   const compass=tag('span','city-compass',lang?'N':'U');
   compass.setAttribute('aria-label',lang?'North':'Utara');
   stage.append(compass);
-  for(const [x,y,name] of landmarks[city]) {
-    const place=tag('span','map-landmark',name);
+  for(const [x,y,name,asset,size] of landmarks[city]) {
+    const place=tag('span','map-landmark '+asset);
+    const image=tag('img','');
+    image.src='./cities/'+asset+'.webp';image.alt='';
+    place.style.setProperty('--size',size+'%');
+    place.append(image,tag('span','landmark-name',name));
     place.style.left=x+'%';place.style.top=y+'%';
     stage.append(place);
   }
   const key=tag('div','city-index');
-  let generic=false;
+
   Object.entries(locations[city]).forEach(([id,loc],i)=>{
     const item=byId.get(id);
     if(!item || item.hq.city!==city) return;
@@ -103,7 +103,7 @@ export function renderCities({host,results,lang,requestedCity,choose,portfolioLa
       });
     }
     const plate=item===pmOffice ? tag('span','portfolio-label','PM') : portfolioLabel(item);
-    if(item.building.illustrative){generic=true;plate.append(tag('sup','','*'));}
+    if(item.building.illustrative) plate.append(tag('sup','','*'));
     pin.append(poster(item.building),plate,tag('span','city-number',number));
     stage.append(pin);
     const entry=openButton(item,label,'city-key-item');
@@ -111,19 +111,63 @@ export function renderCities({host,results,lang,requestedCity,choose,portfolioLa
     key.append(entry);
   });
   scroller.append(stage);
+  const section=tag('section','atlas-leaf '+city);
+  const title=tag('h3','',cityNames[city]);
+  title.id='sheet-'+city;
+  section.setAttribute('aria-labelledby',title.id);
   const bar=tag('div','city-folio '+city);
-  bar.append(tag('h3','',cityNames[city]),tag('p','',c.hint));
-  const legend=tag('div','city-key');
-  legend.append(tag('h4','',c.key),key);
-  const note=tag('p','city-footnote',c.note+(generic?' '+c.generic:''));
+  bar.append(title,tag('span','sheet-count',key.childElementCount+' '+c.count));
+  const legend=tag('section','city-key '+city);
+  const keyTitle=tag('h4','',cityNames[city]);
+  legend.append(keyTitle,key);
+  section.append(bar,scroller);
+  return {section,legend,scroller};
+}
+export function renderCities({host,results,lang,requestedCity,choose,portfolioLabel}) {
+  const c=copy[lang];
+  const byId=new Map(results.map(item=>[item.id,item]));
+  const spread=tag('div','atlas-spread');
+  const keys=tag('div','atlas-keys');
+  const nav=tag('div','atlas-jumps');
+  nav.setAttribute('aria-label',lang?'Jump to city':'Lompat ke bandar');
+  nav.append(tag('span','',lang?'Jump to':'Lompat ke'));
+  const sheets={};
+  for(const city of ['kl','putrajaya']){
+    if(!results.some(item=>item.hq.city===city)) continue;
+    const sheet=citySheet(city,byId,lang,portfolioLabel);
+    sheets[city]=sheet;
+    spread.append(sheet.section);
+    if(city==='kl') {
+      sheet.legend.querySelector('h4').textContent=c.key+' · '+cityNames.kl;
+      sheet.section.append(sheet.legend);
+    } else keys.append(sheet.legend);
+    const jump=tag('button','atlas-jump '+city,cityNames[city]);
+    jump.type='button';jump.setAttribute('aria-controls','sheet-'+city);
+    jump.onclick=()=>{
+      choose(city);
+      sheet.section.scrollIntoView({block:'start'});
+      sheet.scroller.focus({preventScroll:true});
+    };
+    nav.append(jump);
+  }
+  if(Object.keys(sheets).length===1) spread.classList.add('single');
+  const note=tag('p','city-footnote',c.note+(results.some(item=>item.building.illustrative)?' '+c.generic:''));
   const attribution=tag('a','map-attribution','© OpenStreetMap contributors');
   attribution.href='https://www.openstreetmap.org/copyright';
   note.append(' · ',attribution);
+  const keyTitle=tag('h3','atlas-key-title',c.key);
+  const hint=tag('p','atlas-hint',c.hint);
   host.className='city-guide';
-  host.append(nav,bar,tag('small','city-swipe',c.swipe+' ↔'),scroller,note,legend);
-  if(scroller.scrollWidth>scroller.clientWidth) {
-    const pins=[...stage.querySelectorAll('.city-pin')];
-    const center=pins.reduce((sum,pin)=>sum+pin.offsetLeft,0)/pins.length;
-    scroller.scrollLeft=center-scroller.clientWidth/2;
+  host.append(hint,nav,spread,note,...(keys.childElementCount?[keyTitle,keys]:[]));
+  for(const {scroller} of Object.values(sheets)){
+    if(scroller.scrollWidth>scroller.clientWidth) {
+      const pins=[...scroller.querySelectorAll('.city-pin')];
+      scroller.scrollLeft=pins.reduce((sum,pin)=>sum+pin.offsetLeft,0)/pins.length-scroller.clientWidth/2;
+    }
+  }
+  if(requestedCity && sheets[requestedCity] && !host.dataset.openedCity){
+    host.dataset.openedCity=requestedCity;
+    if(matchMedia('(max-width: 1099px)').matches)
+      sheets[requestedCity].section.scrollIntoView({block:'start'});
   }
 }
