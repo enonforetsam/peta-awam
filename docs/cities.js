@@ -166,6 +166,10 @@ export function renderCities({host,results,allSites,lang,requestedCity,choose,po
       scroller.scrollLeft=pins.reduce((sum,pin)=>sum+pin.offsetLeft,0)/pins.length-scroller.clientWidth/2;
     }
   }
+  const keySlot=document.getElementById('mapKeySlot');
+  const credit=attribution.cloneNode(true);
+  credit.className='map-credit';
+  host.append(credit);
   attachWorld(host,{results,allSites,lang,requestedCity,choose,portfolioLabel,onMode(is3d){
     host.classList.toggle('atlas-in-3d',is3d);
     const kl=sheets.kl;
@@ -173,8 +177,13 @@ export function renderCities({host,results,allSites,lang,requestedCity,choose,po
       if(is3d){keys.prepend(kl.legend);kl.legend.querySelector('h4').textContent=cityNames.kl;}
       else{kl.section.append(kl.legend);kl.legend.querySelector('h4').textContent=c.key+' · '+cityNames.kl;}
     }
-    if(is3d&&!keys.isConnected)host.append(keyTitle,keys);
-    if(!is3d&&!keys.childElementCount){keys.remove();keyTitle.remove();}
+    if(is3d){
+      keySlot.replaceChildren(keyTitle,keys,note);
+    }else{
+      host.append(note);
+      if(keys.childElementCount)host.append(keyTitle,keys);
+      keySlot.replaceChildren();
+    }
     if(is3d)note.firstChild.textContent=(lang?'An illustrated garden joins two city maps at different scales. ':'Taman ilustrasi menghubungkan dua peta bandar pada skala berbeza. ')+c.note.slice(c.note.indexOf('●'))+(results.some(item=>item.building.illustrative)?' '+c.generic:'');
     else note.firstChild.textContent=c.note+(results.some(item=>item.building.illustrative)?' '+c.generic:'');
   }});

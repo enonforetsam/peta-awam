@@ -69,19 +69,27 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
       v.set(r.x+x,y,r.z+z).applyMatrix4(camera.matrixWorldInverse);
       ex=Math.max(ex,Math.abs(v.x));ey=Math.max(ey,Math.abs(v.y));
     }
-    const half=Math.max(ey,ex*h/w)*1.04;
+    // Frame the island inside the clear area between the floating controls.
+    const verticalGutter=h<490?96:w<650?207:144;
+    const half=Math.max(ey*h/Math.max(h*.50,h-verticalGutter),ex*h/(w*.966));
     camera.left=-half*w/h;camera.right=-camera.left;camera.top=half;camera.bottom=-half;
     camera.updateProjectionMatrix();invalidate();
   }
+  let autoOverview=false,lastPortrait=false;
+  const portraitFrame=()=>frame.clientHeight>frame.clientWidth*1.18;
   function center(which='all',single=null){
     focus=which;
     const sheet=layout?.cities[which];
     rectangle=single?{...single.place,width:35,depth:25}:sheet?{x:sheet.west+sheet.width/2,z:sheet.north+sheet.depth/2,width:sheet.width,depth:sheet.depth}:{x:0,z:0,width:210,depth:99};
     controls.target.set(rectangle.x,0,rectangle.z);
-    camera.position.copy(controls.target).add(new T.Vector3(5,116,143));
+    autoOverview=which==='all'&&!single;lastPortrait=portraitFrame();
+    const portraitOverview=autoOverview&&lastPortrait;
+    const angle=portraitOverview?new T.Vector3(142,191,24):new T.Vector3(5,116,143);
+    camera.position.copy(controls.target).add(angle);
     camera.zoom=1;camera.lookAt(controls.target);controls.update();setFrustum();
   }
   function transform(action){
+    autoOverview=false;
     if(action==='in'||action==='out'){
       camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,camera.zoom*(action==='in'?1.38:1/1.38)));
       camera.updateProjectionMatrix();
@@ -132,7 +140,13 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
   canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('keydown',key);
   canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointerup',pick);
   controls.addEventListener('change',invalidate);
-  const resize=new ResizeObserver(()=>{if(active)setFrustum();});resize.observe(frame);
+  controls.addEventListener('start',()=>{autoOverview=false;});
+  const resize=new ResizeObserver(()=>{
+    if(!active)return;
+    if(autoOverview&&lastPortrait!==portraitFrame())center();
+    else setFrustum();
+  });
+  resize.observe(frame);
   async function setup(){
     const response=await fetch('./world/layout.json');if(!response.ok)throw Error('layout');
     layout=await response.json();if(!alive)return;

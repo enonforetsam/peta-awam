@@ -43,7 +43,11 @@ function translate() {
   document.documentElement.lang = lang ? 'en' : 'ms';
   document.title = 'Peta Awam · ' + c.title;
   for (const key of ['scope','title','lead','searchLabel','example','cities','map','web','list','filterLabel','boardKicker','foot','roster','feedback','credits','close']) $(key).textContent = c[key];
-  $('search').placeholder = c.placeholder;
+  $('search').placeholder = lang?'Search ministries or services':'Cari kementerian atau urusan';
+  $('explore').textContent=lang?'Explore':'Teroka';
+  $('menuTitle').textContent=lang?'Explore the atlas':'Teroka peta';
+  $('menuClose').setAttribute('aria-label',c.close);
+  syncScreenButton();
   const current = $('group').value;
   $('group').replaceChildren(new Option(c.all,''), ...groups.map((g,i)=>new Option(g[lang],String(i))));
   $('group').value = current;
@@ -81,6 +85,8 @@ function station(item, css) {
 }
 function render() {
   const c = copy[lang], list = $('lines');
+  document.body.classList.toggle('map-page',view==='cities');
+  $('mapKeySlot').replaceChildren();
   if(view!=='cities'||!ready)closeWorld();
   $('board').classList.toggle('city-board',view === 'cities');
   for (const id of ['cities','map','web','list']) setPressed(id,view === id);
@@ -164,7 +170,7 @@ function showProfile() {
   showBuilding($('profileBuilding'),item.building,lang);
 }
 for(const [index,id] of ['ms','en'].entries()) $(id).onclick=()=>{lang=index;syncURL();translate();};
-for(const id of ['cities','map','web','list']) $(id).onclick=()=>{view=id;syncURL();render();};
+for(const id of ['cities','map','web','list']) $(id).onclick=()=>{view=id;$('mapMenu').close();syncURL();render();};
 $('reset').onclick=()=>{$('search').value='';$('group').value='';render();$('search').focus();};
 $('search').oninput=render;
 $('group').onchange=render;
@@ -186,6 +192,30 @@ $('close').onclick=closeProfile;
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeProfile();});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProfile();}});
 window.addEventListener('hashchange',showProfile);
+const mapMenu=$('mapMenu');
+$('menuOpen').onclick=()=>mapMenu.showModal();
+$('menuClose').onclick=()=>mapMenu.close();
+mapMenu.addEventListener('click',event=>{
+  if(event.target.closest('.city-key-item')) mapMenu.close();
+  else if(event.target===mapMenu){
+    const box=mapMenu.getBoundingClientRect();
+    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)mapMenu.close();
+  }
+});
+function syncScreenButton(){
+  const b=$('screenToggle'),full=Boolean(document.fullscreenElement);
+  b.hidden=!document.fullscreenEnabled;
+  b.setAttribute('aria-pressed',String(full));
+  b.title=lang?(full?'Exit fullscreen':'Enter fullscreen'):(full?'Keluar skrin penuh':'Buka skrin penuh');
+  b.setAttribute('aria-label',b.title);
+}
+document.addEventListener('fullscreenchange',syncScreenButton);
+$('screenToggle').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{syncScreenButton();}
+};
 async function load() {
   failed=false;render();$('board').setAttribute('aria-busy','true');
   try {
