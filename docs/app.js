@@ -1,3 +1,4 @@
+import {cityNames,renderCities} from './cities.js';
 import {pmOffice, showBuilding} from './buildings.js';
 import {renderWeb, compactWeb} from './web.js';
 const $ = id => document.getElementById(id);
@@ -10,12 +11,13 @@ const groups = [
   ['Teknologi & budaya','Technology & culture','#d4bcff']
 ];
 const copy = [
-  {scope:'Malaysia / Persekutuan', title:'Peta kementerian Malaysia',lead:'Cari kementerian mengikut urusan anda dan terus ke laman rasmi.',searchLabel:'Apa yang anda perlukan?',placeholder:'Cari urusan, kementerian atau singkatan',example:'Contoh: MyKad, cukai jalan, KKM',web:'Jejaring',webTitle:'Jejaring Perdana Menteri',map:'Peta',list:'Senarai',filterLabel:'Topik',all:'Semua topik',boardKicker:'27 kementerian + Jabatan Perdana Menteri',mapTitle:'Laluan mengikut topik',listTitle:'Direktori portfolio',count:'portfolio',line:'Laluan',foot:'Projek komuniti bebas. Laluan mewakili topik pilihan editor. Liputan perkhidmatan dan agensi masih terhad.',roster:'Sumber senarai kementerian',feedback:'Cadangkan pembetulan',credits:'Kredit logo',close:'Tutup',site:'Portal rasmi',reference:'Rujukan organisasi',tasks:'Urusan berkaitan',empty:'Tiada portfolio sepadan. Cuba nama dalam bahasa lain atau pilih semua topik.',reset:'Kosongkan carian dan penapis',error:'Peta gagal dimuatkan.',retry:'Cuba lagi'},
-  {scope:'Malaysia / Federal government',title:'Malaysia’s ministry map',lead:'Find the ministry for your question and go straight to its official website.',searchLabel:'What do you need?',placeholder:'Search a task, ministry or abbreviation',example:'Try MyKad, road tax or KKM',web:'Spiderweb',webTitle:'Prime Minister’s web',map:'Map',list:'List',filterLabel:'Topic',all:'All topics',boardKicker:'27 ministries + Prime Minister’s Department',mapTitle:'Routes by topic',listTitle:'Portfolio directory',count:'portfolios',line:'Route',foot:'Independent community project. Routes show editorial topics. Agency and service coverage is partial.',roster:'Ministry roster source',feedback:'Suggest a correction',credits:'Artwork credits',close:'Close',site:'Official portal',reference:'Organisation reference',tasks:'Related tasks',empty:'No matching portfolios. Try a different term or select all topics.',reset:'Clear search and filters',error:'The map could not load.',retry:'Try again'}
+  {scope:'Malaysia / Persekutuan', title:'Peta kementerian Malaysia',lead:'Cari kementerian mengikut urusan anda dan terus ke laman rasmi.',searchLabel:'Apa yang anda perlukan?',placeholder:'Cari urusan, kementerian atau singkatan',example:'Contoh: MyKad, cukai jalan, KKM',web:'Jejaring',webTitle:'Jejaring Perdana Menteri',cities:'Peta bandar',citiesTitle:'Peta ibu pejabat',map:'Laluan',list:'Senarai',filterLabel:'Topik',all:'Semua topik',boardKicker:'27 kementerian + Jabatan Perdana Menteri',mapTitle:'Laluan mengikut topik',listTitle:'Direktori portfolio',count:'portfolio',line:'Laluan',foot:'Projek komuniti bebas. Laluan mewakili topik pilihan editor. Liputan perkhidmatan dan agensi masih terhad.',roster:'Sumber senarai kementerian',feedback:'Cadangkan pembetulan',credits:'Kredit logo',close:'Tutup',site:'Portal rasmi',reference:'Rujukan organisasi',tasks:'Urusan berkaitan',empty:'Tiada portfolio sepadan. Cuba nama dalam bahasa lain atau pilih semua topik.',reset:'Kosongkan carian dan penapis',error:'Peta gagal dimuatkan.',retry:'Cuba lagi'},
+  {scope:'Malaysia / Federal government',title:'Malaysia’s ministry map',lead:'Find the ministry for your question and go straight to its official website.',searchLabel:'What do you need?',placeholder:'Search a task, ministry or abbreviation',example:'Try MyKad, road tax or KKM',web:'Spiderweb',webTitle:'Prime Minister’s web',cities:'City map',citiesTitle:'Headquarters atlas',map:'Routes',list:'List',filterLabel:'Topic',all:'All topics',boardKicker:'27 ministries + Prime Minister’s Department',mapTitle:'Routes by topic',listTitle:'Portfolio directory',count:'portfolios',line:'Route',foot:'Independent community project. Routes show editorial topics. Agency and service coverage is partial.',roster:'Ministry roster source',feedback:'Suggest a correction',credits:'Artwork credits',close:'Close',site:'Official portal',reference:'Organisation reference',tasks:'Related tasks',empty:'No matching portfolios. Try a different term or select all topics.',reset:'Clear search and filters',error:'The map could not load.',retry:'Try again'}
 ];
 const params = new URLSearchParams(location.search);
 let lang = params.get('lang') === 'en' ? 1 : 0;
-let view = ['web','list'].includes(params.get('view')) ? params.get('view') : 'map';
+let view = ['map','web','list','cities'].includes(params.get('view')) ? params.get('view') : 'cities';
+let requestedCity = params.get('city') === 'kl' ? 'kl' : 'putrajaya';
 let items = [];
 let ready = false;
 let failed = false;
@@ -30,14 +32,15 @@ function setPressed(id, value) { $(id).setAttribute('aria-pressed', String(value
 function syncURL() {
   const url = new URL(location.href);
   if (lang) url.searchParams.set('lang','en'); else url.searchParams.delete('lang');
-  if (view !== 'map') url.searchParams.set('view',view); else url.searchParams.delete('view');
+  url.searchParams.set('view',view);
+  if(view === 'cities' && requestedCity === 'kl') url.searchParams.set('city','kl'); else url.searchParams.delete('city');
   history.replaceState(null,'',url);
 }
 function translate() {
   const c = copy[lang];
   document.documentElement.lang = lang ? 'en' : 'ms';
   document.title = 'Peta Awam · ' + c.title;
-  for (const key of ['scope','title','lead','searchLabel','example','map','web','list','filterLabel','boardKicker','foot','roster','feedback','credits','close']) $(key).textContent = c[key];
+  for (const key of ['scope','title','lead','searchLabel','example','cities','map','web','list','filterLabel','boardKicker','foot','roster','feedback','credits','close']) $(key).textContent = c[key];
   $('search').placeholder = c.placeholder;
   const current = $('group').value;
   $('group').replaceChildren(new Option(c.all,''), ...groups.map((g,i)=>new Option(g[lang],String(i))));
@@ -48,9 +51,10 @@ function translate() {
 function matched() {
   const terms = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const topic = $('group').value;
-  return items.filter(item => {
+  const pool = view === 'cities' ? [...items,pmOffice] : items;
+  return pool.filter(item => {
     if (topic !== '' && item.group !== Number(topic)) return false;
-    const words = [item.code,item.id,...item.short,...item.name,...groups[item.group].slice(0,2),item.keywords,...(item.tasks || []).flatMap(t=>t.slice(0,2))].join(' ').toLowerCase();
+    const words = [item.code,item.id,...item.short,...item.name,...(groups[item.group] || []).slice(0,2),cityNames[item.hq.city],item.hq.city,item.keywords,...(item.tasks || []).flatMap(t=>t.slice(0,2))].join(' ').toLowerCase();
     return terms.every(t=>words.includes(t));
   });
 }
@@ -75,7 +79,8 @@ function station(item, css) {
 }
 function render() {
   const c = copy[lang], list = $('lines');
-  for (const id of ['map','web','list']) setPressed(id,view === id);
+  $('board').classList.toggle('city-board',view === 'cities');
+  for (const id of ['cities','map','web','list']) setPressed(id,view === id);
   $('boardTitle').textContent = c[view + 'Title'];
   $('reset').hidden = true; list.className = ''; list.replaceChildren();
   if (!ready) {
@@ -89,9 +94,17 @@ function render() {
   }
   const results = matched();
   $('count').textContent = results.length + ' / ' + items.length + ' ' + c.count;
+  if(view === 'cities') $('count').textContent=results.length+' / '+(items.length+1)+' '+(lang?'sites':'lokasi');
   if (!results.length) {
     list.append(element('p',c.empty,'empty'));
     $('reset').hidden = false; $('reset').textContent = c.reset; return;
+  }
+  if (view === 'cities') {
+    renderCities({host:list,results,lang,requestedCity,portfolioLabel,choose:id=>{
+      requestedCity=id;syncURL();render();
+      list.querySelector('.city-choice[aria-pressed="true"]')?.focus({preventScroll:true});
+    }});
+    return;
   }
   if (view === 'web') {
     renderWeb({list,results,groups,lang,station,activeGroup:$('group').value,selectGroup});
@@ -134,6 +147,7 @@ function showProfile() {
   $('otherName').textContent=item.name[1-lang];
   const links=$('links');
   links.replaceChildren(link(c.site+' · '+new URL(item.url).hostname.replace(/^www\./,''),item.url));
+  links.append(link((lang?'Headquarters':'Ibu pejabat')+' · '+cityNames[item.hq.city],item.hq.source));
   if(item.reference) links.append(link(c.reference,item.reference));
   if(item.artworkSource) links.append(link(['Lihat logo di laman rasmi','View artwork on the official site'][lang],item.artworkSource));
   if(item.tasks) {
@@ -144,7 +158,7 @@ function showProfile() {
   showBuilding($('profileBuilding'),item.building,lang);
 }
 for(const [index,id] of ['ms','en'].entries()) $(id).onclick=()=>{lang=index;syncURL();translate();};
-for(const id of ['map','web','list']) $(id).onclick=()=>{view=id;syncURL();render();};
+for(const id of ['cities','map','web','list']) $(id).onclick=()=>{view=id;syncURL();render();};
 $('reset').onclick=()=>{$('search').value='';$('group').value='';render();$('search').focus();};
 $('search').oninput=render;
 $('group').onchange=render;
@@ -158,6 +172,7 @@ function closeProfile() {
   const id=location.hash.slice(1);
   history.replaceState(null,'',location.pathname+location.search);
   dialog.close();
+  if(document.activeElement?.dataset.id===id) return;
   document.querySelector('[data-id="'+CSS.escape(id)+'"]')?.focus();
 }
 dialog.addEventListener('close',()=>{if (!dialog.open) $('profileBuilding').replaceChildren();});

@@ -37,3 +37,17 @@ The spiderweb uses Atlas Rakyat’s original CC0 1.0 miniatures and renders. Per
 The site hosts its own preview images and glTF binary files. Hovering a building on desktop previews its rotation. Opening its profile loads the interactive model for touch, mouse or keyboard rotation. The preview image remains available when 3D rendering fails. The map and list directories load models only when a profile opens.
 
 [Atlas Rakyat](https://atlas-rakyat.danial-alias1.workers.dev/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [Google model-viewer 4.4.0](https://github.com/google/model-viewer) · [Viewer licence](docs/vendor/model-viewer-LICENSE.txt)
+
+## Illustrated city maps
+
+The default view opens the Putrajaya visitor map. Switch to Kuala Lumpur or use the numbered map key to select a building. Each sheet uses original scenic artwork and schematic marker positions. Headquarters city assignments come from official address sources, linked in each profile. The 28 portfolios split into 25 in Putrajaya and three in Kuala Lumpur (KKR, MITI and MINDEF). Perdana Putra is an additional Putrajaya site. Numbering stays fixed when search or topic filters change.
+
+[Putrajaya sheet](https://enonforetsam.github.io/peta-awam/?view=cities) · [Kuala Lumpur sheet](https://enonforetsam.github.io/peta-awam/?view=cities&city=kl)
+
+<details><summary>Illustration source and production prompt</summary>
+
+The two landscape plates in [docs/cities](docs/cities) were generated with the built-in ImageGen tool. The numbered markers, logos, ministry miniatures and keys are independently rendered in HTML.
+
+Create a production texture atlas for an original Malaysian illustrated visitor map. One square image composed of exactly TWO equal full-bleed horizontal landscape illustrations stacked vertically, divided at the exact halfway horizontal line, each independent panorama 2:1. No border, no gutter, no text, letters, numbers, pins, emblems or legends. TOP HALF: PUTRAJAYA, jewel-toned turquoise Putrajaya Lake along lower edge winding to the far right, pink-domed Putra Mosque small at far right shoreline, a distant cable-stayed bridge along lower right edge, manicured emerald botanical gardens, pale yellow winding promenades connecting broad light mint and lime lawns, coral flowerbeds, small round tropical tree clusters and palms. BOTTOM HALF: KUALA LUMPUR, a distinctly different warmer terracotta, golden ochre and deep teal urban park panorama, silvery Petronas Twin Towers and KL Tower as a recognizable cluster in upper RIGHT background, coral shophouse roofs, two blue rivers meeting, small historic arched bridges and broad sunlit city blocks and winding cream walkways. For BOTH panoramas use oblique overhead, beautifully art-directed hand-painted flat gouache and subtle screenprint texture, storybook visitor-guide cartography, sunny warm daylight, deep green hand-inked shadows. Tall landmarks and most trees near outer edges. Interiors middle 75 percent mostly broad clear sunlit lawns/plazas with gently winding paths, many sites left quiet so real building miniatures can be placed over them in software. Confident bold shapes, warm pigmented matte print colors, no sky bands, no white borders. No invented ministry buildings, no zoo or animals, no people, no photorealism. Original layouts.
+
+</details>

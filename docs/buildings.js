@@ -4,7 +4,7 @@ const words = [
 ];
 
 export const pmOffice = {
-  id:'pm-office',code:'PM',name:['Perdana Menteri','Prime Minister'],url:'https://www.pmo.gov.my/',
+  id:'pm-office',code:'PM',short:['Pejabat Perdana Menteri','Prime Minister’s Office'],keywords:'PMO Perdana Putra',hq:{city:'putrajaya',source:'https://www.pmo.gov.my/en/contact-us/'},name:['Perdana Menteri','Prime Minister'],url:'https://www.pmo.gov.my/',
   building:{asset:'perdana-putra',name:['Perdana Putra','Perdana Putra'],illustrative:false}
 };
 
