@@ -1,58 +1,60 @@
 import * as T from '../vendor/three-atlas-r180.js';
 
 export function elevation(x,z) {
-  const rim=Math.max(0,(Math.abs(z)-32)/16);
+  const rim=Math.min(1.3,Math.max(0,(Math.abs(z)-32)/16));
   const hill=(cx,cz,rx,rz,h)=>h*Math.exp(-(((x-cx)/rx)**2+((z-cz)/rz)**2));
   const ridges=hill(-76,-31,16,9,6.5)+hill(-54,-38,19,8,7.5)+hill(-15,-37,13,9,6)+hill(49,-42,18,7,5)+hill(-68,34,17,8,3.4);
-  return ridges+.13*Math.sin(x*.17+z*.13)+.13*Math.cos(z*.23)+rim*rim*(1.8+.8*Math.sin(x*.13));
+  const beyond=Math.min(1,Math.max(0,(Math.abs(z)-42)/23,(Math.abs(x)-98)/23));
+  const rolling=2.3*Math.sin(x*.061+z*.047)+1.9*Math.cos(z*.089-x*.032)+1.1*Math.sin(x*.116-z*.072);
+  return beyond*beyond*(3-2*beyond)*rolling+ridges+.13*Math.sin(x*.17+z*.13)+.13*Math.cos(z*.23)+rim*rim*(1.8+.8*Math.sin(x*.13));
 }
 export function onSheet(sheet,u,v) {
   return {x:sheet.west+sheet.width*u,z:sheet.north+sheet.depth*v};
 }
 
-function island(scene,layout,texture) {
-  const segments=128,rings=30,positions=[0,elevation(0,0),0],uv=[.5,.5],indices=[];
-  const rim=[];
-  for(let ring=1;ring<=rings;ring++){
-    for(let i=0;i<segments;i++){
-      const angle=i/segments*2*Math.PI,c=Math.cos(angle),s=Math.sin(angle);
-      const uneven=1+.012*Math.cos(5*angle)+.008*Math.sin(11*angle);
-      const x=layout.width*.485*ring/rings*uneven*Math.sign(c)*Math.abs(c)**.43;
-      const z=layout.depth*.482*ring/rings*uneven*Math.sign(s)*Math.abs(s)**.53;
-      const y=elevation(x,z);
-      positions.push(x,y,z);uv.push(x/layout.width+.5,.5-z/layout.depth);
-      const here=1+(ring-1)*segments+i,next=here-i+(i+1)%segments;
-      if(ring===1) indices.push(0,next,here);
-      else indices.push(here-segments,next-segments,next,here-segments,next,here);
-      if(ring===rings) rim.push([x,y,z]);
+// Keep fine relief under the two maps and taper the grid resolution into the countryside.
+function groundAxis(core) {
+  const positive=[];
+  for(let d=2;d<=core;d+=2)positive.push(d);
+  for(let d=core+4;d<=220;d+=4)positive.push(d);
+  for(let d=235;d<=445;d+=15)positive.push(d);
+  positive.push(550,800,1200,2400,6000);
+  return [...positive.map(n=>-n).reverse(),0,...positive];
+}
+function terrain(scene,layout,texture) {
+  const xs=groundAxis(106),zs=groundAxis(50);
+  const positions=[],uv=[],colors=[],indices=[];
+  const pasture=new T.Color(0xa7c968),wood=new T.Color(0x59984f),color=new T.Color();
+  for(let row=0;row<zs.length;row++)for(let col=0;col<xs.length;col++){
+    const x=xs[col],z=zs[row];
+    const wash=.49+.21*Math.sin(x*.093+z*.064)+.17*Math.sin(z*.117-x*.028)+.12*Math.cos(x*.04-z*.135);
+    color.copy(pasture).lerp(wood,wash);
+    positions.push(x,elevation(x,z),z);uv.push(x/layout.width+.5,.5-z/layout.depth);colors.push(color.r,color.g,color.b);
+    if(row&&col){
+      const d=row*xs.length+col,c=d-1,b=d-xs.length,a=b-1;
+      indices.push(a,c,b,c,d,b);
     }
   }
-  const geometry=new T.BufferGeometry();
-  geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-  geometry.setIndex(indices);geometry.computeVertexNormals();
+  const mesh=new T.BufferGeometry();
+  mesh.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  mesh.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  mesh.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  mesh.setIndex(indices);mesh.computeVertexNormals();
   texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
-  const top=new T.Mesh(geometry,new T.MeshStandardMaterial({map:texture,roughness:1}));
-  top.receiveShadow=true;scene.add(top);
-  const side=[],colors=[],edgeIndices=[];
-  const bands=[[1,0,0x8ea55f],[1,-.65,0xcbaa69],[.999,-1.9,0xc98b60],[.998,-2.25,0xedba76],[.991,-3.8,0x9f684c]];
-  for(const [scale,dy,hex] of bands){
-    const color=new T.Color(hex);
-    for(const [x,y,z] of rim){side.push(x*scale,y+dy,z*scale);colors.push(color.r,color.g,color.b);}
-  }
-  for(let j=0;j<bands.length-1;j++)for(let i=0;i<segments;i++){
-    const a=j*segments+i,b=j*segments+(i+1)%segments;
-    edgeIndices.push(a,b,a+segments,b,b+segments,a+segments);
-  }
-  const sides=new T.BufferGeometry();sides.setAttribute('position',new T.Float32BufferAttribute(side,3));
-  sides.setAttribute('color',new T.Float32BufferAttribute(colors,3));sides.setIndex(edgeIndices);sides.computeVertexNormals();
-  scene.add(new T.Mesh(sides,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})));
-  const paper=new T.Mesh(new T.PlaneGeometry(640,420),new T.ShadowMaterial({opacity:.18}));
-  paper.rotation.x=-Math.PI/2;paper.position.y=-4.65;paper.receiveShadow=true;scene.add(paper);top.castShadow=true;
+  const material=new T.MeshStandardMaterial({map:texture,vertexColors:true,roughness:1});
+  // The city texture ends at its geographic bounds. Blend its painted margin into the same ground mesh.
+  material.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+      vec2 border = min(vMapUv, 1.0 - vMapUv);
+      float ink = smoothstep(0.0, 0.075, min(border.x * 2.0, border.y));
+      diffuseColor.rgb *= mix(vColor, texture2D(map, vMapUv).rgb, ink);
+    `).replace('#include <color_fragment>','');
+  };
+  const ground=new T.Mesh(mesh,material);ground.receiveShadow=true;scene.add(ground);
 }
 
 export function addLandscape(scene,layout,texture,sites) {
-  island(scene,layout,texture);
+  terrain(scene,layout,texture);
   const shapes={
     block:new T.BoxGeometry(1,1,1),round:new T.SphereGeometry(.5,12,8),
     leaf:new T.IcosahedronGeometry(.53,1),post:new T.CylinderGeometry(.5,.5,1,12),
@@ -172,6 +174,16 @@ export function addLandscape(scene,layout,texture,sites) {
   for(const [id,u,v] of [['kl',.335,.919],['putrajaya',.886,.214]]){
     const p=onSheet(layout.cities[id],u,v);
     for(let i=0;i<8;i++)tree(p.x+(rand()-.5)*5,p.z+(rand()-.5)*4,.76+rand()*.55,i===2);
+  }
+  // Carry the illustrated woodland into every side of the camera overview.
+  for(let grove=0;grove<210;grove++){
+    const cx=(rand()-.5)*410,cz=(rand()-.5)*300;
+    if(Math.abs(cx)<107&&Math.abs(cz)<50)continue;
+    const trees=3+Math.floor(rand()*7);
+    for(let i=0;i<trees;i++){
+      const x=cx+(rand()-.5)*12,z=cz+(rand()-.5)*8;
+      tree(x,z,.53+rand()*.96,rand()<.04);
+    }
   }
   const mat=new T.MeshStandardMaterial({roughness:.95});
   for(const [shape,items] of batches){

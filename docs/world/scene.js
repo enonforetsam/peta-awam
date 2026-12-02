@@ -10,7 +10,8 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
   const canvas=renderer.domElement;
   canvas.tabIndex=0;canvas.setAttribute('role','region');frame.prepend(canvas);
   const overlay=document.createElement('div');overlay.className='world-labels';frame.append(overlay);
-  const world=new T.Scene(),camera=new T.OrthographicCamera(-100,100,55,-55,.1,650);
+  const world=new T.Scene(),camera=new T.OrthographicCamera(-100,100,55,-55,.1,3500);
+  world.background=new T.Color(0x92bd68);
   const controls=new T.OrbitControls(camera,canvas);
   controls.enableDamping=false;controls.minPolarAngle=.13;controls.maxPolarAngle=1.18;
   controls.minZoom=.70;controls.maxZoom=7;controls.rotateSpeed=.7;controls.zoomSpeed=.88;
@@ -22,7 +23,7 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
   const sites=[],cityLabels=[],selectables=[],assets=new Map(),loader=new T.GLTFLoader(),lookup=new Map(items.map(i=>[i.id,i]));
   const ownedGeometries=new Set(),ownedMaterials=new Set(),ownedTextures=new Set();
   let layout=null,active=true,alive=true,raf=0,focus='all',locale=0,allowed=new Set(lookup.keys()),requested=null;
-  let rectangle={x:0,z:0,width:210,depth:99},keySet='';
+  let rectangle={x:0,z:0,width:196,depth:88},keySet='';
   const v=new T.Vector3(),ndc=new T.Vector2(),ray=new T.Raycaster();
   function releaseTree(root){
     root.traverse(obj=>{
@@ -69,9 +70,15 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
       v.set(r.x+x,y,r.z+z).applyMatrix4(camera.matrixWorldInverse);
       ex=Math.max(ex,Math.abs(v.x));ey=Math.max(ey,Math.abs(v.y));
     }
-    // Frame the island inside the clear area between the floating controls.
+    // Frame the city landmarks inside the controls. The surrounding terrain fills the viewport.
     const verticalGutter=h<490?96:w<650?207:144;
     const half=Math.max(ey*h/Math.max(h*.50,h-verticalGutter),ex*h/(w*.966));
+    // Orthographic scale is independent of camera distance. Leave room for the ground
+    // under the near edge even at the lowest tilt and widest permitted zoom.
+    const reach=half/controls.minZoom*Math.tan(controls.maxPolarAngle)+40;
+    camera.position.sub(controls.target).setLength(Math.max(215,reach)).add(controls.target);
+    camera.far=Math.max(3500,2*reach+250);
+    camera.updateMatrixWorld();
     camera.left=-half*w/h;camera.right=-camera.left;camera.top=half;camera.bottom=-half;
     camera.updateProjectionMatrix();invalidate();
   }
@@ -80,7 +87,7 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
   function center(which='all',single=null){
     focus=which;
     const sheet=layout?.cities[which];
-    rectangle=single?{...single.place,width:35,depth:25}:sheet?{x:sheet.west+sheet.width/2,z:sheet.north+sheet.depth/2,width:sheet.width,depth:sheet.depth}:{x:0,z:0,width:210,depth:99};
+    rectangle=single?{...single.place,width:35,depth:25}:sheet?{x:sheet.west+sheet.width/2,z:sheet.north+sheet.depth/2,width:sheet.width,depth:sheet.depth}:{x:0,z:0,width:196,depth:88};
     controls.target.set(rectangle.x,0,rectangle.z);
     autoOverview=which==='all'&&!single;lastPortrait=portraitFrame();
     const portraitOverview=autoOverview&&lastPortrait;
@@ -139,7 +146,12 @@ export function createScene(frame,items,portfolioLabel,onFailure) {
   function lost(e){e.preventDefault();if(alive)onFailure();}
   canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('keydown',key);
   canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointerup',pick);
-  controls.addEventListener('change',invalidate);
+  controls.addEventListener('change',()=>{
+    // Pan across both cities and their greenbelt while keeping the surface in reach.
+    const target=controls.target;
+    v.set(Math.max(-130,Math.min(130,target.x))-target.x,-target.y,Math.max(-85,Math.min(85,target.z))-target.z);
+    target.add(v);camera.position.add(v);invalidate();
+  });
   controls.addEventListener('start',()=>{autoOverview=false;});
   const resize=new ResizeObserver(()=>{
     if(!active)return;

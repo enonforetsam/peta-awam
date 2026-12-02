@@ -10,7 +10,7 @@ x=(np.arange(W)[None,:]+.5)/scale-w/2
 z=(np.arange(H)[:,None]+.5)/scale-d/2
 t=np.clip((x+70)/110,0,1)
 shade=3*np.cos(x*.15+z*.12)+4*np.sin(x*.25-z*.18)+4*np.sin(z*.3)
-ground=(np.array([223,192,117])[None,None,:]*(1-t[:,:,None])+np.array([168,202,118])[None,None,:]*t[:,:,None])+shade[:,:,None]
+ground=(np.array([144,181,94])[None,None,:]*(1-t[:,:,None])+np.array([150,187,99])[None,None,:]*t[:,:,None])+shade[:,:,None]
 def smooth(t):
  t=np.clip(t,0,1);return t*t*(3-2*t)
 # Use world coordinates for both the texture and the live ministry pins.
